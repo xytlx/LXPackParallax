@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXPackDelta · 整合包升级对照器</title>
+<link rel="icon" href="@@favicon@@">
+<style>@@style@@</style>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="fold" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0-7h18"/></symbol>
+  <symbol id="transfer" viewBox="0 0 24 24"><path d="M3 8h17l-5-5m6 13H4l5 5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4-8-4Zm0 5 8 4 8-4M4 18l8 4 8-4"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m4 13 8-8 8 8m-8-8v15"/></symbol>
+  <symbol id="pkg" viewBox="0 0 110 80">
+    <path d="M9 59H0m109-34h-9M17 16h8m-4-4v8m71 42h8m-4-4v8" stroke="currentColor" opacity=".55" stroke-width="2"/>
+    <path d="M51 6 84 21 51 37 18 21Z" fill="white"/>
+    <path d="M51 37v36L18 57V21Z" fill="currentColor" opacity=".14"/>
+    <path d="M51 37v36l33-16V21Z" fill="currentColor" opacity=".36"/>
+    <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M51 6 84 21v36L51 73 18 57V21Zm0 67V37L18 21m33 16 33-16"/>
+      <path d="m31 15 32 16v14l9-4V27L40 11Z" fill="currentColor"/>
+      <path d="m26 47 11 5m-11 1 7 3"/>
+    </g>
+  </symbol>
+</svg>
+<header><div class="wrap head">
+  <div class="brand"><span aria-hidden="true">@@icon@@</span>LXPackDelta</div>
+  <span class="offline"><svg class="i" aria-hidden="true"><use href="#lock"/></svg>离线 · 只读</span>
+  <button id="help" class="quiet"><svg class="i" aria-hidden="true"><use href="#guide"/></svg>使用帮助</button>
+</div></header>
+<main class="wrap">
+  <noscript>请在允许本地 JavaScript 的新版 Edge 或 Chrome 中打开此文件。</noscript>
+  <div class="intro">
+    <div><h1>整合包升级对照器</h1>
+    <p>分别放入两版 Modrinth <b>.mrpack</b> 文件，自动对照清单。文件留在本机，不运行模组。</p></div>
+    <button id="reset" class="quiet" hidden>重新开始</button>
+  </div>
+  <section id="demos" aria-label="虚构演示">
+    <strong id="demoLabel">没有文件？试试虚构样本</strong>
+    <button id="demo0"><svg class="i" aria-hidden="true"><use href="#up"/></svg>日常升级</button>
+    <button id="demo1"><svg class="i" aria-hidden="true"><use href="#pin"/></svg>更换加载器</button>
+    <button id="demo2"><svg class="i" aria-hidden="true"><use href="#fold"/></svg>个人模组</button>
+    <button id="leave" hidden>返回我的文件</button>
+  </section>
+  <section id="inputs" aria-label="选择整合包">
+    <div id="pair">
+      <div class="slot">
+        <button class="drop" id="drop0">
+          <svg aria-hidden="true" class="pkg"><use href="#pkg"/></svg>
+          <span class="droptext"><strong>旧版整合包</strong><span class="meta">拖入当前使用的 .mrpack</span><span class="choose">选择旧版文件</span></span>
+        </button>
+        <input id="file0" aria-label="旧版整合包" type="file" accept=".mrpack" hidden>
+        <p role="alert" id="error0" class="error" hidden></p>
+      </div>
+      <button id="swap" aria-label="交换旧版和新版" title="交换旧版和新版" disabled><svg class="i" aria-hidden="true"><use href="#transfer"/></svg></button>
+      <div class="slot">
+        <button class="drop" id="drop1">
+          <svg aria-hidden="true" class="pkg"><use href="#pkg"/></svg>
+          <span class="droptext"><strong>新版整合包</strong><span class="meta">拖入准备升级的 .mrpack</span><span class="choose">选择新版文件</span></span>
+        </button>
+        <input id="file1" aria-label="新版整合包" type="file" accept=".mrpack" hidden>
+        <p role="alert" id="error1" class="error" hidden></p>
+      </div>
+    </div>
+    <div class="folderLine">
+      <svg class="i" aria-hidden="true"><use href="#fold"/></svg>
+      <div><strong>核对个人模组 <small>可选</small></strong>
+        <p id="folderInfo">只读 mods 顶层 JAR，查找可能另加的文件。</p></div>
+      <button id="pick">选择 mods 文件夹</button>
+      <button class="quiet" id="forget" hidden>取消核对</button>
+      <input id="folder" type="file" aria-label="选择 mods 文件夹" webkitdirectory multiple hidden>
+    </div>
+    <p role="alert" id="folderError" class="error" hidden></p>
+  </section>
+  <div id="status" role="status" aria-atomic="true"></div>
+  <section id="results" hidden aria-label="对照结果">
+    <div class="heading">
+      <div><h2>对照结果</h2><p id="overview"></p></div>
+      <button id="export" class="primary"><svg class="i" aria-hidden="true"><use href="#download"/></svg>导出完整报告</button>
+    </div>
+    <p id="exportNote">中文 TXT 包含文件名和散列，分享前请检查。</p>
+    <div id="environment"></div>
+    <div id="warnings"></div>
+    <div class="toolbar">
+      <button id="filesTab" aria-pressed="true">整合包清单</button>
+      <button id="localTab" hidden aria-pressed="false">个人模组核对</button>
+      <input type="search" id="search" aria-label="搜索文件名、项目编号或散列" placeholder="搜索文件名、项目编号或散列">
+    </div>
+    <p id="scope"></p>
+    <div id="filters" role="group" aria-label="筛选分类"></div>
+    <p id="count" role="status"></p>
+    <div id="rows"></div>
+    <button id="more" hidden>再显示 50 组</button>
+  </section>
+</main>
+<footer class="wrap"><span id="disclaimer"></span><span>LXPackDelta · v@@version@@</span></footer>
+<dialog aria-labelledby="guideHeading">
+  <div class="heading"><h2 id="guideHeading">使用帮助</h2><button id="close" aria-label="关闭帮助"><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <h3>第一次使用</h3>
+  <ol><li>准备同一整合包的旧版、新版 .mrpack 原包，无需解压。没有原包可先试虚构样本。</li>
+  <li>每边点选或拖入一份，放反可点中间的交换按钮。点已选区域可换包。出错后重新选这一边即可。</li>
+  <li>先看游戏和加载器，再选分类，展开每一组看证据。导出会保存全部结果到浏览器下载位置，包含本地核对的文件名。</li></ol>
+  <h3>如何理解结果</h3>
+  <p>比较清单中的全部文件，含可选项与服务端项。项目编号取自特定 Modrinth 下载地址。相同散列支持辨认更名，同项目且散列改变计为更新，版本方向由你指定。多重候选、冲突、证据不足要逐项核对。</p>
+  <p>新增、移除表示只在一份清单里找到。网页不验证下载地址和清单真伪，不检查覆盖文件内容、实际安装或运行兼容性。</p>
+  <h3>可选的 mods 文件夹</h3>
+  <p>直接选择名为 mods 的目录。浏览器可能提示“上传”，网页只在本机读取顶层 JAR 计算 SHA-512，不会发送文件。单个超过 32 MiB、累计超过 512 MiB 或无法读取时保留文件名待核对。目录最多 10,000 项、顶层最多 2,000 个 JAR。</p>
+  <h3>出错或想重来</h3>
+  <p>请用新版 Edge 或 Chrome。每包限 2 GiB，支持普通 ZIP 的 stored 和 deflate 清单，清单压缩前后限 8 MiB、最多 10,000 项。损坏时重新下载原包，不要直接改后缀。</p>
+  <p>“重新开始”清空当前页面的选择，关闭也不会保存进度。升级前备份整个实例，另建副本测试。异常时退出游戏，回到原实例和备份存档。</p>
+  <h3>关于与许可</h3>
+  <p id="about"></p><p>项目维护与反馈 · github.com/xytlx/LXPackDelta</p>
+  <pre>@@license@@</pre>
+</dialog>
+<script type="module">
+@@script@@
+</script>
+</body>
+</html>

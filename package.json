@@ -1,0 +1,15 @@
+{
+  "name": "lxpackdelta",
+  "version": "0.1.0",
+  "description": "本地读取两份 .mrpack，核对升级变化",
+  "private": true,
+  "license": "MIT",
+  "author": "xytlx",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "test:browser": "node tests/offline.mjs"
+  },
+  "engines": { "node": ">=22.2.0" }
+}

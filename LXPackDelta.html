@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXPackDelta · 整合包升级对照器</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8dGl0bGU+TFhQYWNrRGVsdGE8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSIjMDkzZjQwIi8+CiAgPHBhdGggZmlsbD0iIzQwYzZhYSIgZD0iTTEzIDU3bDMwIDE0IDMwLTE0djExTDQzIDgyIDEzIDY4eiIvPgogIDxwYXRoIGZpbGw9IiM5NWYzY2UiIGQ9Ik0xMyA0MGwzMCAxNCAzMC0xNHYxMUw0MyA2NSAxMyA1MXoiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTMgMzNsMzAtMTQgMzAgMTQtMzAgMTR6Ii8+CiAgPHBhdGggZmlsbD0iI2ZmYzE2MSIgc3Ryb2tlPSIjMDkzZjQwIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01MiAyOCA3MCA5bDE4IDE5SDc3djE5SDYzVjI4eiIvPgo8L3N2Zz4=">
+<style>*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--ink:#142e36;--teal:#006c60;--mint:#e6f7ef;--muted:#526774;--line:#d6e1e1;--paper:#fff;--bg:#f4f7f7;--red:#9e3231;--gold:#874100;--sun:#fff3d9;--blue:#305381;--sky:#eaf2ff}
+body{margin:0;font:1rem/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
+[hidden],.demo #reset{display:none!important}
+.wrap{width:min(1040px,92%);margin-inline:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.head,.brand,.offline,.intro,button,.folderLine,.heading,.toolbar,#filters,#demos,footer,#environment,#environment div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.head{min-height:76px;gap:24px;padding-block:10px}
+.brand{font:750 1.31rem/1.3 "Segoe UI",sans-serif;letter-spacing:-.5px;margin-right:auto;flex-wrap:nowrap}
+.brand svg{display:block;width:40px;height:40px}
+.symbols{position:absolute;height:0;width:0}
+.i{width:1.22em;height:1.22em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.offline{font-size:.875rem;font-weight:600;color:var(--teal);gap:6px}
+p,h1,h2,h3,pre{margin:0}
+h1{font-size:clamp(1.8rem,3.4vw,2.25rem);letter-spacing:.02em;line-height:1.32;margin-bottom:10px}
+h2{font-size:1.4rem;line-height:1.45}
+p,#status,footer{color:var(--muted)}
+button,input{appearance:none;font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--paper);min-height:44px;font-size:.93rem;padding:8px 16px;max-width:100%}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{font-weight:600;line-height:1.45;justify-content:center;gap:7px;transition:background .16s,border-color .16s}
+button:disabled{cursor:default;color:var(--muted)}
+button:enabled:hover,summary:hover{background:var(--mint);border-color:var(--teal)}
+button:enabled:active,summary:active{opacity:.74}
+:focus-visible{outline:3px solid #1064c4;outline-offset:3px}
+.quiet{background:transparent;border-color:transparent;color:var(--muted);padding-inline:8px}
+.primary,.choose{background:var(--teal);border-color:var(--teal);color:white}
+.primary:enabled:hover,.drop:enabled:hover .choose{background:#005249}
+.intro,.heading,footer{justify-content:space-between}
+main{display:flex;flex-direction:column}
+.intro{padding:46px 0 28px}
+.ready .intro{padding:24px 0 16px}
+.ready .intro h1{font-size:1.5rem;margin:0}
+.ready .intro p{display:none}
+#inputs{border:1px solid var(--line);background:white;border-radius:22px;padding:24px}
+#pair{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:start}
+.drop{--accent:var(--blue);border:2px dashed #abbfd1;min-height:244px;background:#f7fafe;width:100%;border-radius:15px;flex-direction:column;gap:12px;padding:20px}
+#drop1{--accent:var(--teal);background:#f2fbf7;border-color:#88baab}
+.drop:enabled:hover,#drop1:enabled:hover,.drop.over,#drop1.over{border-color:var(--accent);background:var(--mint)}
+.drop.over,#drop1.over{border-style:solid}
+.drop>*{pointer-events:none}
+.pkg{width:102px;height:74px;color:var(--accent)}
+.droptext{display:grid;justify-items:center;gap:4px;width:100%}
+.drop strong{font-size:1.16rem}
+.meta{color:var(--muted);font-size:.91rem;font-weight:400}
+.filename{display:block;font-size:.83rem;unicode-bidi:plaintext}
+.choose{display:block;padding:10px 20px;border-radius:10px;margin-top:12px;font-size:.91rem}
+#drop0 .choose{background:var(--blue)}
+#drop0:enabled:hover .choose{background:#203f69}
+#swap{justify-self:center;align-self:center;border-radius:50%;width:44px;padding:0;font-size:1.05rem}
+.drop.loaded{border-style:solid}
+.loaded .choose{font-size:.875rem;margin:4px 0 0;background:transparent!important;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:4px}
+.complete .drop{min-height:124px;padding:14px}
+.complete .pkg{display:none}
+.complete .drop strong{font-size:1rem}
+.folderLine{gap:14px;margin-top:22px;padding:0 6px}
+.folderLine>.i{width:26px;height:26px;color:var(--muted)}
+.folderLine div{margin-right:auto;flex:1 1 235px}
+.folderLine p,#scope,#status,#overview,#exportNote,#count{font-size:.89rem}
+small{font-size:.78rem;padding:2px 7px;border-radius:5px;background:#edf2f2;color:var(--muted);vertical-align:middle;margin-left:4px}
+.error,#warnings p{color:var(--red);background:#fff2f1;font-size:.91rem;padding:10px 14px;border-radius:8px;margin-top:12px}
+#status:not(:empty){margin:14px 2px 0;color:var(--teal)}
+#demos{order:2;margin:24px 0 0;gap:12px}
+#demos strong{margin-right:6px;font-size:.95rem}
+#demos .i{color:var(--teal)}
+.demo #demos{order:0;margin:0;padding:14px;background:var(--sun);color:var(--gold);border-radius:14px}
+#demos button[aria-pressed=true],#leave{color:var(--teal);border-color:var(--teal)}
+#leave{margin-left:auto}
+#results{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:14px}
+#exportNote{text-align:right;margin:6px 0 16px}
+#environment{gap:10px}
+#environment div{padding:8px 12px;border-radius:8px;background:var(--bg);font-size:.91rem}
+#environment .changed,#warnings p{color:var(--gold);background:var(--sun)}
+.toolbar{border-top:1px solid var(--line);margin-top:20px;padding:18px 0 12px}
+.toolbar button{border-color:transparent;padding:8px}
+.toolbar [aria-pressed=true]{color:var(--teal);background:var(--mint)}
+#search{margin-left:auto;width:min(288px,100%);padding-inline:12px}
+input::placeholder{color:var(--muted)}
+#filters{padding:18px 0 14px;gap:8px}
+#filters button{padding-inline:13px}
+#filters b{font-variant-numeric:tabular-nums}
+#filters [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#count{margin-bottom:10px}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;gap:14px;padding:14px 6px;align-items:center;font-size:.93rem}
+summary::-webkit-details-marker{display:none}
+.tag{border-radius:6px;padding:3px 10px;font-size:.875rem;font-weight:600;color:var(--muted);background:var(--bg);flex:none}
+.update,.listed{color:var(--blue);background:var(--sky)}
+.rename{color:#683895;background:#f1edff}
+.add{color:var(--teal);background:var(--mint)}
+.remove{color:var(--red);background:#fff0ef}
+.uncertain,.check,.personal{color:var(--gold);background:var(--sun)}
+.path{flex:1;unicode-bidi:plaintext}
+.toggle{font-size:.85rem;color:var(--muted)}
+.toggle:after{content:"";display:inline-block;border:solid currentColor;border-width:0 2px 2px 0;width:6px;height:6px;transform:rotate(45deg);margin:0 6px 3px 10px}
+details[open] .toggle:after{transform:rotate(225deg);margin-bottom:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.875rem/1.75 Consolas,"Microsoft YaHei",monospace;background:var(--bg);padding:16px;border-radius:10px;margin-bottom:14px}
+#more{margin:16px auto 0}
+.none{text-align:center;padding-block:24px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 28px;font-size:.82rem}
+dialog{width:min(92%,640px);max-height:86dvh;border:none;color:var(--ink);padding:0 24px 16px;border-radius:18px}
+dialog::backdrop{background:#10283380}
+dialog .heading{position:sticky;top:0;background:white;padding:14px 0;border-bottom:1px solid var(--line)}
+#close{padding:0;width:44px}
+h3{font-size:1.07rem;margin:20px 0 6px}
+dialog p,li{font-size:.94rem;margin-bottom:10px;color:var(--muted)}
+ol{padding-left:22px;margin:0}
+@media(max-width:760px){
+  .intro{padding:26px 0 18px}
+  #inputs,#results{padding:16px}
+  #pair{grid-template-columns:1fr}
+  .drop,.complete .drop{min-height:136px;padding:14px 10px;flex-direction:row;flex-wrap:nowrap;text-align:left}
+  .pkg{width:22%;height:auto;aspect-ratio:11/8}
+  .droptext{justify-items:start;width:auto;flex:1}
+  .choose{margin-top:6px;padding:8px 14px}
+  #swap{margin:6px;transform:rotate(90deg)}
+  .folderLine{padding:0;gap:10px}
+  .folderLine div{flex-basis:70%}
+  .folderLine button,#search{width:100%}
+  #demos{gap:8px}
+  #demos strong{width:100%}
+  #demos button,#filters button{flex:auto;padding-inline:10px}
+  #exportNote{text-align:left}
+  summary{gap:8px;flex-wrap:wrap}
+  .toggle{font-size:0}
+  .toggle:after{margin-inline:4px}
+  footer{margin-top:28px}
+}
+@media(max-width:500px){
+  .head{gap:8px}
+  .brand{font-size:1.1rem;gap:6px}
+  .brand svg{width:32px;height:32px}
+  .head .quiet{font-size:.86rem}
+  .offline{order:3;width:100%;font-size:.81rem}
+  .intro p{font-size:.92rem}
+  .drop strong{font-size:1.08rem}
+  .drop .meta{font-size:.86rem}
+  .tag{padding-inline:6px}
+  #demos button{flex-basis:100%;justify-content:flex-start;padding-inline:16px}
+  dialog{padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="fold" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0-7h18"/></symbol>
+  <symbol id="transfer" viewBox="0 0 24 24"><path d="M3 8h17l-5-5m6 13H4l5 5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4-8 4-8-4Zm0 5 8 4 8-4M4 18l8 4 8-4"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m4 13 8-8 8 8m-8-8v15"/></symbol>
+  <symbol id="pkg" viewBox="0 0 110 80">
+    <path d="M9 59H0m109-34h-9M17 16h8m-4-4v8m71 42h8m-4-4v8" stroke="currentColor" opacity=".55" stroke-width="2"/>
+    <path d="M51 6 84 21 51 37 18 21Z" fill="white"/>
+    <path d="M51 37v36L18 57V21Z" fill="currentColor" opacity=".14"/>
+    <path d="M51 37v36l33-16V21Z" fill="currentColor" opacity=".36"/>
+    <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M51 6 84 21v36L51 73 18 57V21Zm0 67V37L18 21m33 16 33-16"/>
+      <path d="m31 15 32 16v14l9-4V27L40 11Z" fill="currentColor"/>
+      <path d="m26 47 11 5m-11 1 7 3"/>
+    </g>
+  </symbol>
+</svg>
+<header><div class="wrap head">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>LXPackDelta</title>
+  <rect width="96" height="96" rx="24" fill="#093f40"/>
+  <path fill="#40c6aa" d="M13 57l30 14 30-14v11L43 82 13 68z"/>
+  <path fill="#95f3ce" d="M13 40l30 14 30-14v11L43 65 13 51z"/>
+  <path fill="#fff" d="M13 33l30-14 30 14-30 14z"/>
+  <path fill="#ffc161" stroke="#093f40" stroke-width="4" stroke-linejoin="round" d="M52 28 70 9l18 19H77v19H63V28z"/>
+</svg></span>LXPackDelta</div>
+  <span class="offline"><svg class="i" aria-hidden="true"><use href="#lock"/></svg>离线 · 只读</span>
+  <button id="help" class="quiet"><svg class="i" aria-hidden="true"><use href="#guide"/></svg>使用帮助</button>
+</div></header>
+<main class="wrap">
+  <noscript>请在允许本地 JavaScript 的新版 Edge 或 Chrome 中打开此文件。</noscript>
+  <div class="intro">
+    <div><h1>整合包升级对照器</h1>
+    <p>分别放入两版 Modrinth <b>.mrpack</b> 文件，自动对照清单。文件留在本机，不运行模组。</p></div>
+    <button id="reset" class="quiet" hidden>重新开始</button>
+  </div>
+  <section id="demos" aria-label="虚构演示">
+    <strong id="demoLabel">没有文件？试试虚构样本</strong>
+    <button id="demo0"><svg class="i" aria-hidden="true"><use href="#up"/></svg>日常升级</button>
+    <button id="demo1"><svg class="i" aria-hidden="true"><use href="#pin"/></svg>更换加载器</button>
+    <button id="demo2"><svg class="i" aria-hidden="true"><use href="#fold"/></svg>个人模组</button>
+    <button id="leave" hidden>返回我的文件</button>
+  </section>
+  <section id="inputs" aria-label="选择整合包">
+    <div id="pair">
+      <div class="slot">
+        <button class="drop" id="drop0">
+          <svg aria-hidden="true" class="pkg"><use href="#pkg"/></svg>
+          <span class="droptext"><strong>旧版整合包</strong><span class="meta">拖入当前使用的 .mrpack</span><span class="choose">选择旧版文件</span></span>
+        </button>
+        <input id="file0" aria-label="旧版整合包" type="file" accept=".mrpack" hidden>
+        <p role="alert" id="error0" class="error" hidden></p>
+      </div>
+      <button id="swap" aria-label="交换旧版和新版" title="交换旧版和新版" disabled><svg class="i" aria-hidden="true"><use href="#transfer"/></svg></button>
+      <div class="slot">
+        <button class="drop" id="drop1">
+          <svg aria-hidden="true" class="pkg"><use href="#pkg"/></svg>
+          <span class="droptext"><strong>新版整合包</strong><span class="meta">拖入准备升级的 .mrpack</span><span class="choose">选择新版文件</span></span>
+        </button>
+        <input id="file1" aria-label="新版整合包" type="file" accept=".mrpack" hidden>
+        <p role="alert" id="error1" class="error" hidden></p>
+      </div>
+    </div>
+    <div class="folderLine">
+      <svg class="i" aria-hidden="true"><use href="#fold"/></svg>
+      <div><strong>核对个人模组 <small>可选</small></strong>
+        <p id="folderInfo">只读 mods 顶层 JAR，查找可能另加的文件。</p></div>
+      <button id="pick">选择 mods 文件夹</button>
+      <button class="quiet" id="forget" hidden>取消核对</button>
+      <input id="folder" type="file" aria-label="选择 mods 文件夹" webkitdirectory multiple hidden>
+    </div>
+    <p role="alert" id="folderError" class="error" hidden></p>
+  </section>
+  <div id="status" role="status" aria-atomic="true"></div>
+  <section id="results" hidden aria-label="对照结果">
+    <div class="heading">
+      <div><h2>对照结果</h2><p id="overview"></p></div>
+      <button id="export" class="primary"><svg class="i" aria-hidden="true"><use href="#download"/></svg>导出完整报告</button>
+    </div>
+    <p id="exportNote">中文 TXT 包含文件名和散列，分享前请检查。</p>
+    <div id="environment"></div>
+    <div id="warnings"></div>
+    <div class="toolbar">
+      <button id="filesTab" aria-pressed="true">整合包清单</button>
+      <button id="localTab" hidden aria-pressed="false">个人模组核对</button>
+      <input type="search" id="search" aria-label="搜索文件名、项目编号或散列" placeholder="搜索文件名、项目编号或散列">
+    </div>
+    <p id="scope"></p>
+    <div id="filters" role="group" aria-label="筛选分类"></div>
+    <p id="count" role="status"></p>
+    <div id="rows"></div>
+    <button id="more" hidden>再显示 50 组</button>
+  </section>
+</main>
+<footer class="wrap"><span id="disclaimer"></span><span>LXPackDelta · v0.1.0</span></footer>
+<dialog aria-labelledby="guideHeading">
+  <div class="heading"><h2 id="guideHeading">使用帮助</h2><button id="close" aria-label="关闭帮助"><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <h3>第一次使用</h3>
+  <ol><li>准备同一整合包的旧版、新版 .mrpack 原包，无需解压。没有原包可先试虚构样本。</li>
+  <li>每边点选或拖入一份，放反可点中间的交换按钮。点已选区域可换包。出错后重新选这一边即可。</li>
+  <li>先看游戏和加载器，再选分类，展开每一组看证据。导出会保存全部结果到浏览器下载位置，包含本地核对的文件名。</li></ol>
+  <h3>如何理解结果</h3>
+  <p>比较清单中的全部文件，含可选项与服务端项。项目编号取自特定 Modrinth 下载地址。相同散列支持辨认更名，同项目且散列改变计为更新，版本方向由你指定。多重候选、冲突、证据不足要逐项核对。</p>
+  <p>新增、移除表示只在一份清单里找到。网页不验证下载地址和清单真伪，不检查覆盖文件内容、实际安装或运行兼容性。</p>
+  <h3>可选的 mods 文件夹</h3>
+  <p>直接选择名为 mods 的目录。浏览器可能提示“上传”，网页只在本机读取顶层 JAR 计算 SHA-512，不会发送文件。单个超过 32 MiB、累计超过 512 MiB 或无法读取时保留文件名待核对。目录最多 10,000 项、顶层最多 2,000 个 JAR。</p>
+  <h3>出错或想重来</h3>
+  <p>请用新版 Edge 或 Chrome。每包限 2 GiB，支持普通 ZIP 的 stored 和 deflate 清单，清单压缩前后限 8 MiB、最多 10,000 项。损坏时重新下载原包，不要直接改后缀。</p>
+  <p>“重新开始”清空当前页面的选择，关闭也不会保存进度。升级前备份整个实例，另建副本测试。异常时退出游戏，回到原实例和备份存档。</p>
+  <h3>关于与许可</h3>
+  <p id="about"></p><p>项目维护与反馈 · github.com/xytlx/LXPackDelta</p>
+  <pre>MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+</dialog>
+<script type="module">
+// Read just the central directory, root index and its local header. ZIP32 only.
+const LIMIT = 8 * 1024 * 1024
+const INDEX = 'modrinth.index.json'
+const badZIP = 'ZIP 目录损坏或格式不支持。请重新下载完整的 .mrpack。'
+
+async function section(file, start, length) {
+  if (start < 0 || start + length > file.size) throw Error(badZIP)
+  const buffer = await file.slice(start, start + length).arrayBuffer()
+  const view = new DataView(buffer)
+  return {bytes: new Uint8Array(buffer), u16: at => view.getUint16(at, true),
+    u32: at => view.getUint32(at, true)}
+}
+
+function checksum(data) {
+  let crc = -1
+  for (const byte of data) {
+    crc ^= byte
+    for (let bit = 0; bit < 8; ++bit) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0)
+  }
+  return ~crc >>> 0
+}
+
+async function inflate(blob, size) {
+  let decoder
+  try { decoder = new DecompressionStream('deflate-raw') }
+  catch { throw Error('浏览器无法解压此清单。请用新版 Edge 或 Chrome 打开网页。') }
+  // Bound each input chunk before the decoder can queue expanded output.
+  const compressed = new Uint8Array(await blob.arrayBuffer())
+  let offset = 0
+  const stream = new ReadableStream({
+    pull(controller) {
+      if (offset >= compressed.length) return controller.close()
+      controller.enqueue(compressed.subarray(offset,offset+4096))
+      offset += 4096
+    }
+  }).pipeThrough(decoder).getReader()
+  const result = new Uint8Array(size)
+  let used = 0
+  while (true) {
+    let chunk
+    try { chunk = await stream.read() }
+    catch { throw Error('清单解压失败。请重新下载整合包。') }
+    if (chunk.done) break
+    if (used + chunk.value.length > size) {
+      stream.cancel().catch(() => {})
+      throw Error('解压长度超过清单声明值。')
+    }
+    result.set(chunk.value, used)
+    used += chunk.value.length
+  }
+  if (used !== size) throw Error('解压长度与清单声明不符。')
+  return result
+}
+
+async function directory(file) {
+  if (file.size > 2 ** 31) throw Error('单个整合包限 2 GiB。')
+  const start = Math.max(0, file.size - 65557)
+  const tail = await section(file, start, file.size - start)
+  let at = tail.bytes.length - 22
+  while (at >= 0 && !(tail.u32(at) === 0x06054b50 &&
+    at + 22 + tail.u16(at + 20) === tail.bytes.length)) at--
+  if (at < 0) throw Error(badZIP)
+  const count = tail.u16(at + 10), length = tail.u32(at + 12), offset = tail.u32(at + 16)
+  if (tail.u32(at + 4) || count !== tail.u16(at + 8) || count === 65535 ||
+      offset + length !== start + at) throw Error('不支持分卷、ZIP64 或残缺的 ZIP 目录。')
+  if (length > 2 * LIMIT || count > 30000) throw Error('ZIP 目录限 16 MiB、30,000 项。')
+  const dir = await section(file, offset, length)
+  const decode = new TextDecoder('utf-8', {ignoreBOM:true})
+  const overrides = []
+  let found, pos = 0
+  for (let i = 0; i < count; ++i) {
+    if (pos + 46 > length || dir.u32(pos) !== 0x02014b50 || dir.u16(pos + 34)) throw Error(badZIP)
+    const end = pos + 46 + dir.u16(pos + 28)
+    const next = end + dir.u16(pos + 30) + dir.u16(pos + 32)
+    if (next > length) throw Error(badZIP)
+    const name = decode.decode(dir.bytes.subarray(pos + 46, end))
+    if (name === INDEX) {
+      if (found) throw Error('根目录有重复的 modrinth.index.json。请换用原始包。')
+      found = {flags:dir.u16(pos + 8), method:dir.u16(pos + 10), crc:dir.u32(pos + 16),
+        compressed:dir.u32(pos + 20), size:dir.u32(pos + 24), header:dir.u32(pos + 42)}
+    }
+    const jar = /^(?:(?:server|client)-)?overrides\/(mods\/.+\.jar)$/i.exec(name)
+    if (jar) overrides.push(jar[1])
+    pos = next
+  }
+  if (pos !== length) throw Error(badZIP)
+  if (!found) throw Error('根目录缺少 modrinth.index.json。请选 Modrinth 的 .mrpack 原包。')
+  return {...found, offset, overrides}
+}
+
+async function readArchive(file) {
+  const {flags, method, crc, compressed, size, header, offset, overrides} = await directory(file)
+  if (flags & 0x2041) throw Error('无法读取加密清单。请换用未加密的整合包。')
+  if (flags & ~0x080e) throw Error('清单使用了不支持的 ZIP 标志。请换用普通压缩包。')
+  if (method !== 0 && method !== 8) throw Error('清单压缩方式不支持。仅支持 stored 和 deflate。')
+  if (size > LIMIT || compressed > LIMIT) throw Error('清单压缩前后均限 8 MiB。')
+  if (method === 0 && compressed !== size) throw Error('清单存储长度不符合声明。')
+  const h = await section(file, header, 30)
+  const begin = header + 30 + h.u16(26) + h.u16(28)
+  if (begin + compressed > offset || h.u32(0) !== 0x04034b50) throw Error(badZIP)
+  if (h.u16(6) !== flags || h.u16(8) !== method || h.u16(26) !== INDEX.length ||
+      (!(flags & 8) && (h.u32(14) !== crc || h.u32(18) !== compressed || h.u32(22) !== size)) ||
+      new TextDecoder().decode((await section(file, header + 30, INDEX.length)).bytes) !== INDEX)
+    throw Error('ZIP 目录与清单头不一致。请换用原始包。')
+  const blob = file.slice(begin, begin + compressed)
+  const bytes = method ? await inflate(blob, size) : new Uint8Array(await blob.arrayBuffer())
+  if (checksum(bytes) !== crc) throw Error('清单校验失败。请重新下载整合包。')
+  let source, index
+  try { source = new TextDecoder('utf-8', {fatal:true}).decode(bytes) }
+  catch { throw Error('清单需要 UTF-8 编码。') }
+  try { index = JSON.parse(source) }
+  catch { throw Error('清单 JSON 损坏。请重新下载或联系整合包作者。') }
+  return {index, overrides}
+}
+
+const isObject = x => x !== null && typeof x === 'object' && !Array.isArray(x)
+const safeText = (x, max = 180) => typeof x === 'string' && x.length <= max && x.trim() &&
+  !/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u.test(x)
+const fold = x => x.normalize('NFC').toLowerCase()
+const isMod = path => /^mods\/.+\.jar$/i.test(path)
+const stem = path => fold(path).replace(/[-_. ]v?\d[^/]*\.jar$/, '.jar')
+
+// A matching URL is a claim in a manifest. No remote identity verification.
+function projectIds(urls) {
+  const ids = new Set()
+  if (Array.isArray(urls)) for (const url of urls) {
+    if (!safeText(url, 4096)) continue
+    const m = /^https:\/\/cdn\.modrinth\.com\/data\/([A-Za-z0-9]{1,16})\/versions\/[A-Za-z0-9]{1,16}\/([^/?#\\\s]+)(?:[?#][^\s\\]*)?$/.exec(url)
+    if (m && !/^(?:\.|%2e){1,2}$/i.test(m[2]) && !/%2f|%5c/i.test(m[2])) ids.add(m[1])
+  }
+  return [...ids]
+}
+
+function item(file, i) {
+  const path = file?.path
+  if (!safeText(path, 700) || /[:\\]/.test(path) || path.split('/').some(p => !p || p === '.' || p === '..'))
+    throw Error('清单第 ' + (i+1) + ' 项路径无效。请换用原始整合包。')
+  const ids = projectIds(file.downloads)
+  const hash = (value, length) => typeof value === 'string' && value.length === length &&
+    /^[a-f0-9]+$/i.test(value) ? value.toLowerCase() : null
+  const side = key => {
+    if (file.env !== undefined && !isObject(file.env)) return '未知'
+    const value = file.env?.[key]
+    if (value === undefined || value === 'required') return '必需'
+    if (value === 'unsupported') return '不支持'
+    return value === 'optional' ? '可选' : '未知'
+  }
+  return {path, ids, id:ids.length === 1 ? ids[0] : null,
+    sha1:hash(file.hashes?.sha1,40), sha512:hash(file.hashes?.sha512,128),
+    size:Number.isSafeInteger(file.fileSize) && file.fileSize >= 0 ? file.fileSize : null,
+    env:'客户端' + side('client') + ' · 服务端' + side('server')}
+}
+
+function prepare(index, overrides = []) {
+  if (!isObject(index) || index.formatVersion !== 1 || index.game !== 'minecraft')
+    throw Error('仅支持格式 1 的 Modrinth 游戏整合包清单。')
+  const {name, versionId, dependencies, files} = index
+  if (!safeText(name) || !safeText(versionId) || !isObject(dependencies) ||
+      Object.keys(dependencies).length > 60 || !Object.entries(dependencies).every(([k,v]) => safeText(k) && safeText(v)) ||
+      !Array.isArray(files) || files.length > 10000)
+    throw Error('请检查清单的名称、版本、依赖和文件列表。每包最多 10,000 项、60 个依赖。')
+  const entries = files.map(item)
+  return {name, version:versionId, dependencies, entries, overrides, mods:entries.filter(f=>isMod(f.path)).length}
+}
+
+const labels = {uncertain:'不确定', update:'更新', rename:'更名', add:'新增', remove:'移除', same:'未变'}
+const localLabels = {personal:'可能另加', check:'待核对', listed:'散列命中'}
+function envName(key) {
+  const names = new Map([['minecraft','游戏'],['fabric-loader','Fabric 加载器'],['quilt-loader','Quilt 加载器'],
+    ['forge','Forge 加载器'],['neoforge','NeoForge 加载器']])
+  return names.get(key) ?? key
+}
+
+// Build connected groups rather than letting the first match consume later evidence.
+function groups(before, after) {
+  const all = before.concat(after)
+  const parents = all.map((_,i)=>i)
+  function root(i) {
+    while (parents[i] !== i) {
+      parents[i] = parents[parents[i]]
+      i = parents[i]
+    }
+    return i
+  }
+  const seen = new Map()
+  function connect(key, i) {
+    if (seen.has(key)) parents[root(i)] = root(seen.get(key))
+    else seen.set(key, i)
+  }
+  all.forEach((f,i)=>{
+    for (const id of f.ids) connect('id:'+id,i)
+    if (f.sha512) connect('512:'+f.sha512,i)
+    if (f.sha1) connect('1:'+f.sha1,i)
+    connect('path:'+fold(f.path),i)
+  })
+  // Only offer a weak filename hint for otherwise isolated entries.
+  const count = new Map()
+  all.forEach((_,i)=>count.set(root(i), (count.get(root(i)) ?? 0) + 1))
+  const hints = new Map()
+  all.forEach((f,i)=>{
+    if (!isMod(f.path) || count.get(root(i)) !== 1) return
+    const key = stem(f.path)
+    if (!hints.has(key)) hints.set(key,[])
+    hints.get(key).push(i)
+  })
+  for (const list of hints.values()) {
+    if (list.some(i=>i < before.length) && list.some(i=>i >= before.length) && list.some(i=>!all[i].id))
+      for (const i of list) parents[i] = list[0]
+  }
+  const out = new Map()
+  all.forEach((file,i)=>{
+    const group = root(i)
+    if (!out.has(group)) out.set(group,{old:[],new:[]})
+    out.get(group)[i < before.length ? 'old' : 'new'].push(file)
+  })
+  return [...out.values()]
+}
+
+function decide(group) {
+  const a = group.old[0], b = group.new[0]
+  const unsure = reason => ['uncertain',reason]
+  if (group.old.length > 1 || group.new.length > 1)
+    return unsure('项目、散列、路径或相近文件名指向多个候选，无法一一对应。')
+  if (a?.ids.length > 1 || b?.ids.length > 1) return unsure('同一项的下载地址声明了多个项目。')
+  if (!a) return ['add','仅新版清单列出，未找到旧版对应项。']
+  if (!b) return ['remove','仅旧版清单列出。可能改名或改为随包提供，请保留原件核对。']
+  if (a.id && b.id && a.id !== b.id) return unsure('项目编号冲突，即使同名或散列相同也需核对。')
+  const common = ['sha512','sha1'].filter(k=>a[k] && b[k])
+  const equal = common.filter(k=>a[k] === b[k])
+  const project = a.id && a.id === b.id
+  if (equal.length && (equal.length !== common.length || (a.size != null && b.size != null && a.size !== b.size)))
+    return unsure('散列或文件大小证据互相矛盾。')
+  if (a.env !== b.env || a.env.includes('未知')) return unsure('客户端或服务端的适用条件已变或未知。')
+  const basis = common.map(k=>k === 'sha512' ? 'SHA-512' : 'SHA-1').join('、')
+  if (equal.length) return a.path === b.path
+    ? ['same','路径与 ' + basis + ' 散列相同。']
+    : ['rename',basis + ' 散列相同，仅路径或名称改变。']
+  if (project && common.length)
+    return ['update','同一项目的 ' + basis + ' 散列不同' + (a.path !== b.path ? '，文件也已更名。' : '。')]
+  if (project) return unsure('项目相同，缺少可比较的散列。')
+  if (fold(a.path) === fold(b.path)) return unsure('路径相同或仅大小写不同，无法确认项目及内容一致。')
+  return unsure('文件名相近，缺少相同项目编号或相同散列。')
+}
+
+function compare(a,b) {
+  const keys = new Set(['minecraft',...Object.keys(a.dependencies),...Object.keys(b.dependencies)])
+  const get = (p,key) => Object.hasOwn(p.dependencies,key) ? p.dependencies[key] : null
+  const env = [...keys].map(key=>({key,old:get(a,key),new:get(b,key)}))
+  const rows = groups(a.entries,b.entries).map(group=>{
+    const [kind,reason] = decide(group)
+    return {...group,kind,reason}
+  })
+  const order = Object.keys(labels)
+  rows.sort((x,y)=>order.indexOf(x.kind)-order.indexOf(y.kind))
+  return {rows,env}
+}
+
+async function scanFolder(files, progress = ()=>{}, cancelled = ()=>false) {
+  if (files.length > 10000) throw Error('目录超过 10,000 项。请只选 mods 文件夹。')
+  const jars = []
+  for (const file of files) {
+    const path = file.webkitRelativePath.split('/')
+    if (fold(path[0]) !== 'mods') throw Error('请直接选名为 mods 的文件夹，别选上层目录。')
+    if (path.length === 2 && /\.jar$/i.test(file.name)) {
+      if (!safeText(file.name,700)) throw Error('有异常文件名，无法安全显示。请跳过文件夹。')
+      jars.push(file)
+    }
+  }
+  if (!jars.length || jars.length > 2000) throw Error('请选择顶层含 1 到 2,000 个 JAR 的 mods 文件夹。')
+  const out = []
+  let remaining = 512 * 1024 * 1024
+  for (const jar of jars) {
+    if (cancelled()) return []
+    progress(out.length+1,jars.length)
+    let sha512 = null
+    if (jar.size <= Math.min(32 * 1024 * 1024,remaining) && globalThis.crypto?.subtle) {
+      remaining -= jar.size
+      try {
+        const bytes = await crypto.subtle.digest('SHA-512',await jar.arrayBuffer())
+        sha512 = Array.from(new Uint8Array(bytes), byte=>byte.toString(16).padStart(2,'0')).join('')
+      } catch { /* Unreadable or unsupported. Keep the filename for review. */ }
+    }
+    out.push({name:jar.name,sha512})
+  }
+  return out
+}
+
+function inspectLocal(a,b,local) {
+  const overrides = new Set([...a.overrides,...b.overrides].map(fold))
+  const known = new Set([...a.entries,...b.entries].filter(f=>isMod(f.path)).map(f=>stem(f.path)))
+  let incomplete = false
+  const indexes = [a,b].map(p=>{
+    const matches = new Map()
+    for (const f of p.entries) {
+      if (!isMod(f.path)) continue
+      if (!f.sha512) incomplete = true
+      else matches.set(f.sha512, matches.has(f.sha512) ? null : f.path)
+    }
+    return matches
+  })
+  return local.map(({name,sha512})=>{
+    const path = fold('mods/'+name)
+    const result = (kind,reason)=>({kind,name,sha512,reason})
+    if (indexes.some(index=>index.get(sha512) === null))
+      return result('check','同一清单内多个 JAR 的 SHA-512 匹配，请用散列搜索核对。')
+    const hits = indexes.map((index,i)=>index.has(sha512) ? (i ? '新版 ' : '旧版 ')+index.get(sha512) : '').filter(Boolean)
+    if (hits.length) return result('listed','SHA-512 匹配 ' + hits.join('、') + '。')
+    if (overrides.has(path)) return result('check','覆盖目录里有同名文件，未比较其内容。')
+    if (!sha512) return result('check','未取得散列，可能超限、不可读或浏览器不支持。')
+    if (known.has(stem(path))) return result('check','清单里有同名或近似名，未匹配 SHA-512。')
+    if (incomplete) return result('check','部分模组未声明有效的 SHA-512，无法排除已改名的清单文件。')
+    return result('personal','两份清单均未匹配名称或 SHA-512，也可能是改版、改名或随包文件。')
+  })
+}
+
+
+
+// All identifiers and hash values here are invented. They never resolve to links.
+function sample(i) {
+  const env = {minecraft:'1.20.1','fabric-loader':'0.15.1'}
+  function version(versionId, files, dependencies = env) {
+    return prepare({name:['雾港日记','远山手札','灯塔工坊'][i], game:'minecraft',
+      formatVersion:1,versionId,files,dependencies})
+  }
+  function mod(name, digit, id) {
+    return {path:'mods/'+name+'.jar',hashes:{sha512:digit.repeat(128),sha1:digit.repeat(40)},
+      downloads:id ? ['https://cdn.modrinth.com/data/'+id+'/versions/MockVer'+digit+'/sample.jar'] : [],
+      fileSize:1024}
+  }
+  const lamp = mod('harbor-lamp-1.0','1','MockLamp')
+  const river = mod('river-post','2','MockPost')
+  const atlas = mod('mist-atlas-1.1','3','MockMaps')
+  const upgraded = mod('mist-atlas-1.2','4','MockMaps')
+  if (i === 0) return {
+    a:version('1.0',[lamp,river,atlas,mod('paper-boat','5','MockBoat')]),
+    b:version('1.1',[lamp,mod('river-mail','2','MockPost'),upgraded,mod('tide-clock','6','MockTide')]),
+    local:[]}
+  if (i === 1) return {
+    a:version('2.0',[atlas,mod('peak','7','MockPeak')]),
+    b:version('3.0',[upgraded,mod('peak','8','MockHill')],{minecraft:'1.21.1',neoforge:'21.1'}),
+    local:[]}
+  return {
+    a:version('1.3',[lamp,mod('beacon-2','9')]),
+    b:version('1.4',[lamp,mod('beacon-3','a')]),
+    local:[{name:'my-notes.jar',sha512:'b'.repeat(128)},{name:'beacon-2.jar',sha512:'c'.repeat(128)},
+      {name:'lamp-copy.jar',sha512:'1'.repeat(128)}]}
+}
+
+
+
+const disclaimer = '非官方独立工具，由 xytlx 提供。与 Mojang、Microsoft、Modrinth 和 Prism Launcher 无关联，未经其批准或背书。'
+const caution = '移除只表示旧版清单曾列出。请先备份整个实例和存档，在副本中核对，切勿据此直接删文件。'
+
+function packTitle(pack) {
+  return pack.name + ' · ' + pack.version
+}
+
+function fileEvidence(f) {
+  return [f.path,'项目编号  ' + (f.ids.join(' / ') || '未识别'),
+    'SHA-512  ' + (f.sha512 || '不可用'),'SHA-1  ' + (f.sha1 || '不可用'),
+    '大小  ' + (f.size === null ? '未声明' : f.size+' 字节'),f.env].join('\n')
+}
+
+function evidence(row) {
+  if (row.name) return row.reason + '\n本地 SHA-512  ' + (row.sha512 || '未取得')
+  const lines = [row.reason]
+  for (const [title,items] of [['旧版',row.old],['新版',row.new]]) {
+    lines.push('', title + ' · ' + items.length + ' 项')
+    for (const f of items) lines.push(fileEvidence(f))
+  }
+  return lines.join('\n')
+}
+
+function warnings(a,b) {
+  const notes = []
+  if (a.name !== b.name) notes.push('两份整合包名称不同，请确认选对了版本。')
+  if (a.version === b.version && a.name === b.name) notes.push('名称和版本号相同，请确认没有重复选择。')
+  if (!a.dependencies.minecraft || !b.dependencies.minecraft) notes.push('游戏版本信息不完整。')
+  if (a.overrides.length || b.overrides.length) notes.push('覆盖目录另含 JAR，旧版 '+a.overrides.length+
+    ' 个，新版 '+b.overrides.length+' 个。未比较其内容，请单独核对。')
+  if ([a,b].some(p=>p.entries.some(f=>!f.sha512 || !f.sha1)))
+    notes.push('部分文件缺少有效散列，仅使用可用证据。')
+  return notes
+}
+
+function report(a,b,local,demo) {
+  const {rows,env} = compare(a,b)
+  const lines = ['LXPackDelta 整合包升级对照报告'+(demo ? '（虚构演示）' : ''),disclaimer,'',
+    '旧版  '+packTitle(a)+' · '+a.entries.length+' 项','新版  '+packTitle(b)+' · '+b.entries.length+' 项',
+    caution,'仅比较清单声明，覆盖目录内容、实际安装和运行兼容性均未验证。',...warnings(a,b),'','游戏与加载器']
+  for (const x of env) lines.push(envName(x.key)+'  '+(x.old ?? '未声明')+' → '+(x.new ?? '未声明'))
+  lines.push('','文件清单 · 按组计数',Object.entries(labels).map(([k,v])=>
+    v+' '+rows.filter(r=>r.kind === k).length).join('  '))
+  for (const [n,row] of rows.entries()) lines.push('',(n+1)+'. '+labels[row.kind],evidence(row))
+  if (local.length) {
+    lines.push('','本地 mods 文件夹 · 仅供核对，无法证明来源')
+    for (const row of inspectLocal(a,b,local)) lines.push('',localLabels[row.kind]+'  '+row.name,evidence(row))
+  }
+  return lines.join('\r\n').replace(/(?<!\r)\n/g,'\r\n')+'\r\n'
+}
+
+
+
+
+
+
+const $ = id => document.getElementById(id)
+const slots = [0,1]
+const packs = [null,null], busy = [false,false,false], jobs = [0,0,0]
+let local = [], demo = null, current = null
+let localView = false, kind = '', shownRows = 50, data = []
+const node = (tag, value, className) => {
+  const el = document.createElement(tag)
+  el.textContent = value
+  if (className) el.className = className
+  return el
+}
+function message(id,text='') {
+  $(id).textContent = text
+  $(id).hidden = !text
+}
+const notifyStatus = text => { $('status').textContent = text }
+const emptyInfo = $('folderInfo').textContent
+const template = slots.map(i=>$('drop'+i).querySelector('.meta').textContent)
+const names = ['旧版','新版']
+$('disclaimer').textContent = $('about').textContent = disclaimer
+$('help').onclick = ()=>$('guideHeading').closest('dialog').showModal()
+$('close').onclick = ()=>document.querySelector('dialog').close()
+
+function showSlots() {
+  const waiting = busy.some(Boolean)
+  $('reset').hidden = !(packs.some(Boolean) || local.length || waiting || document.querySelector('.error:not([hidden])'))
+  $('swap').disabled = !packs.some(Boolean) || waiting
+  for (const i of slots) {
+    const btn = $('drop'+i), pack = packs[i]
+    btn.classList.toggle('loaded',Boolean(pack))
+    btn.setAttribute('aria-busy',String(busy[i]))
+    btn.querySelector('.meta').textContent = busy[i] ? '正在读取清单…' :
+      pack ? packTitle(pack)+' · '+pack.entries.length+' 项（模组 '+pack.mods+'）' : template[i]
+    if (pack) btn.querySelector('.meta').append(node('span',pack.filename,'filename'))
+    btn.querySelector('.choose').textContent = pack ? '更换文件' : '选择'+names[i]+'文件'
+  }
+  $('inputs').classList.toggle('complete',packs.every(Boolean))
+  $('forget').hidden = !local.length && !busy[2]
+  $('pick').disabled = busy[2]
+  if (!busy[2]) $('folderInfo').textContent = local.length ?
+    '已读取 '+local.length+' 个 JAR，'+local.filter(f=>!f.sha512).length+' 个未取得散列。' : emptyInfo
+  for (let i=0;i<3;i++) $('demo'+i).disabled = waiting
+}
+
+function render() {
+  const example = demo !== null
+  const demos = $('demos')
+  if (example && demos.previousElementSibling === $('results')) {
+    $('inputs').before(demos)
+    $('demo'+demo).focus({preventScroll:true})
+  } else if (!example && demos.previousElementSibling !== $('results')) {
+    $('results').after(demos)
+  }
+  $('inputs').hidden = example
+  $('leave').hidden = !example
+  $('demoLabel').textContent = example ? '虚构演示中' : '没有文件？试试虚构样本'
+  for (let i=0;i<3;i++) $('demo'+i).setAttribute('aria-pressed',String(i===demo))
+  document.body.classList.toggle('demo',example)
+  if (!example) showSlots()
+  const state = example ? sample(demo) : {a:packs[0],b:packs[1],local}
+  current = null
+  $('results').hidden = true
+  $('rows').replaceChildren()
+  data = []
+  const {a,b} = state
+  if (!a || !b || busy.some(Boolean)) {
+    for (const id of ['overview','environment','warnings','filters','count']) $(id).replaceChildren()
+    $('search').value = ''
+    document.body.classList.remove('ready')
+    if (!busy.some(Boolean)) notifyStatus(a || b ? '再选择'+(a ? '新版' : '旧版')+'文件即可对照。' : '')
+    return
+  }
+  current = {...state,...compare(a,b),localRows:inspectLocal(a,b,state.local)}
+  document.body.classList.add('ready')
+  $('results').hidden = false
+  $('overview').textContent = (example ? '虚构样本 · ' : '')+packTitle(a)+' → '+packTitle(b)
+  const env = $('environment')
+  env.replaceChildren()
+  for (const x of current.env) {
+    const changed = x.old !== x.new
+    const line = node('div','',changed ? 'changed' : '')
+    line.append(node('b',envName(x.key)),node('span',changed ? (x.old || '未声明')+' → '+(x.new || '未声明') : x.old || '未声明'))
+    env.append(line)
+  }
+  const notes = warnings(a,b)
+  if (current.env.some(x=>x.old !== x.new)) notes.unshift('运行环境有变化，请核对模组兼容性。')
+  $('warnings').replaceChildren(...notes.map(x=>node('p',x)))
+  $('localTab').hidden = !state.local.length
+  const extras = current.localRows.filter(r=>r.kind==='personal').length
+  $('localTab').textContent = '个人模组核对 · 可能另加 '+extras
+  notifyStatus((example ? '虚构演示，' : '')+'已对照 '+current.rows.length+' 组。'+(state.local.length ? '本地核对 '+state.local.length+' 个文件。' : ''))
+  switchView(demo === 2)
+}
+
+function switchView(isLocal) {
+  localView = isLocal
+  kind = ''
+  shownRows = 50
+  $('search').value = ''
+  $('localTab').setAttribute('aria-pressed',String(localView))
+  $('filesTab').setAttribute('aria-pressed',String(!localView))
+  $('scope').textContent = localView ? '只核对顶层 JAR。散列命中表示内容对应，无法证明来源。请保留原件，逐项核对。' : caution
+  data = localView ? current.localRows : current.rows
+  const filters = $('filters')
+  filters.replaceChildren()
+  const choices = {'':'全部',...(localView ? localLabels : labels)}
+  for (const [key,title] of Object.entries(choices)) {
+    const n = key ? data.filter(r=>r.kind===key).length : data.length
+    const button = node('button','')
+    button.dataset.kind = key
+    button.append(node('span',title),node('b',n))
+    button.onclick = ()=>{
+      kind = key
+      shownRows = 50
+      list()
+    }
+    filters.append(button)
+  }
+  list()
+}
+
+function summary(row) {
+  const k = row.kind
+  const item = node('details','')
+  const title = node('summary','')
+  const tag = node('span',(localView ? localLabels : labels)[k],'tag '+k)
+  const text = node('span','','path')
+  if (localView) text.textContent = row.name
+  else {
+    const paths = items=>items[0]?.path + (items.length > 1 ? ' 等 '+items.length+' 项' : '')
+    const left = row.old.length && paths(row.old)
+    const right = row.new.length && paths(row.new)
+    text.textContent = left && right && left !== right ? left+' → '+right : left || right
+  }
+  title.append(tag,text,node('span','证据','toggle'))
+  item.append(title)
+  item.ontoggle = ()=>{
+    if (item.open && item.childElementCount === 1) item.append(node('pre',evidence(row)))
+  }
+  return item
+}
+
+function list(append = false) {
+  for (const x of $('filters').children) x.setAttribute('aria-pressed',String(x.dataset.kind === kind))
+  const query = $('search').value.toLowerCase().trim()
+  const matches = f=>[f.path,...f.ids,f.sha1,f.sha512].some(x=>x?.toLowerCase().includes(query))
+  const rows = data.filter(r=>(!kind || r.kind===kind) && (!query ||
+    (localView ? (r.name+' '+(r.sha512 || '')).toLowerCase().includes(query) :
+      r.old.some(matches) || r.new.some(matches))))
+  const target = $('rows')
+  if (!append) target.replaceChildren()
+  const start = target.childElementCount
+  target.append(...rows.slice(start,shownRows).map(summary))
+  if (append && target.children[start]) target.children[start].firstElementChild.focus()
+  if (!rows.length) target.append(node('p',data.length ?
+    '没有匹配结果。请清空搜索框，或选择“全部”。' : '两份清单均未列出文件，请另查覆盖目录。','none'))
+  $('count').textContent = '显示 '+Math.min(shownRows,rows.length)+' / '+rows.length+' 组 · 点击条目查看证据'
+  $('more').hidden = shownRows >= rows.length
+}
+
+$('more').onclick = ()=>{shownRows+=50;list(true)}
+$('filesTab').onclick = ()=>switchView(false)
+$('localTab').onclick = ()=>switchView(true)
+$('search').oninput = ()=>{shownRows = 50; list()}
+
+function friendly(err) {
+  return err?.constructor === Error ? err.message : '读取失败。请检查文件能否打开，或用新版 Edge、Chrome 重试。'
+}
+
+async function loadPack(i,files) {
+  if (!files.length || demo !== null) return
+  const token = ++jobs[i]
+  busy[i] = true
+  packs[i] = null
+  message('error'+i)
+  notifyStatus('正在读取'+names[i]+'清单…')
+  render()
+  try {
+    if (files.length !== 1 || !/\.mrpack$/i.test(files[0].name))
+      throw Error('每次请选择一份 .mrpack 原包，无需解压。')
+    const {index,overrides} = await readArchive(files[0])
+    if (token === jobs[i]) packs[i] = {...prepare(index,overrides),filename:files[0].name}
+  } catch (err) {
+    if (token === jobs[i]) message('error'+i,names[i]+'未载入。'+friendly(err)+' 点击上方区域重选。')
+  } finally {
+    if (token === jobs[i]) { busy[i] = false; render() }
+  }
+}
+
+for (const i of slots) {
+  const input = $('file'+i), btn = $('drop'+i)
+  btn.onclick = ()=>input.click()
+  input.onchange = ()=>{loadPack(i,Array.from(input.files));input.value=''}
+  btn.ondragover = e=>{e.preventDefault();btn.classList.add('over')}
+  btn.ondragleave = ()=>btn.classList.remove('over')
+  btn.ondrop = e=>{
+    e.preventDefault()
+    btn.classList.remove('over')
+    loadPack(i,Array.from(e.dataTransfer.files))
+  }
+}
+for (const type of ['drop','dragover']) document.addEventListener(type,e=>e.preventDefault())
+$('swap').onclick = ()=>{
+  packs.reverse()
+  for (const i of slots) message('error'+i)
+  render()
+}
+$('pick').onclick = ()=>$('folder').click()
+$('folder').onchange = async()=>{
+  const files = Array.from($('folder').files)
+  $('folder').value = ''
+  if (!files.length) return
+  const token = ++jobs[2]
+  message('folderError')
+  busy[2] = true
+  local = []
+  render()
+  try {
+    const values = await scanFolder(files,(i,n)=>{
+      $('folderInfo').textContent = '正在计算本地散列 '+i+' / '+n
+    },()=>jobs[2]!==token)
+    if (token === jobs[2]) local = values
+  } catch (err) {
+    if (token === jobs[2]) message('folderError',friendly(err))
+  } finally {
+    if (token === jobs[2]) {busy[2] = false; render()}
+  }
+}
+$('forget').onclick = ()=>{
+  jobs[2]++
+  busy[2] = false
+  local = []
+  message('folderError')
+  render()
+}
+for (let i=0;i<3;i++) $('demo'+i).onclick = ()=>{demo=i; render()}
+$('leave').onclick = ()=>{demo=null; render(); $('drop0').focus()}
+$('reset').onclick = ()=>{
+  for (const i of slots) {jobs[i]++;busy[i]=false;packs[i]=null;message('error'+i)}
+  $('forget').click()
+  $('drop0').focus()
+}
+$('export').onclick = ()=>{
+  const {a,b,local:files} = current
+  const text = report(a,b,files,demo !== null)
+  const url = URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'LXPackDelta-'+(demo === null ? '' : '虚构演示-')+'升级对照报告.txt'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+  notifyStatus('已请求下载完整报告，请在浏览器的下载记录中查看。')
+}
+render()
+
+</script>
+</body>
+</html>
