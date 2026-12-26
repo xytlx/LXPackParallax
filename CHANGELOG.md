@@ -1,4 +1,16 @@
-# 更新记录
+# Release history
+
+## 0.2.0 · 2026-12-26
+
+- A new desktop layout for LXPackParallax with clear actions, keyboard focus and support for both English and Simplified Chinese.
+- English on first launch, with a local preference where available.
+- Updated packaging, verification instructions and demonstration screenshots.
+
+- The project is now called LXPackParallax. Links and package names have changed. Older releases remain available.
+
+## Earlier releases
+
+### 更新记录
 
 ## 0.1.0 · 首个本地版本
 

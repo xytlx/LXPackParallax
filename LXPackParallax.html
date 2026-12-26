@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>LXPackDelta · 整合包升级对照器</title>
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8dGl0bGU+TFhQYWNrRGVsdGE8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSIjMDkzZjQwIi8+CiAgPHBhdGggZmlsbD0iIzQwYzZhYSIgZD0iTTEzIDU3bDMwIDE0IDMwLTE0djExTDQzIDgyIDEzIDY4eiIvPgogIDxwYXRoIGZpbGw9IiM5NWYzY2UiIGQ9Ik0xMyA0MGwzMCAxNCAzMC0xNHYxMUw0MyA2NSAxMyA1MXoiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTMgMzNsMzAtMTQgMzAgMTQtMzAgMTR6Ii8+CiAgPHBhdGggZmlsbD0iI2ZmYzE2MSIgc3Ryb2tlPSIjMDkzZjQwIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01MiAyOCA3MCA5bDE4IDE5SDc3djE5SDYzVjI4eiIvPgo8L3N2Zz4=">
+<title>LXPackParallax · 整合包升级对照器</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8dGl0bGU+TFhQYWNrUGFyYWxsYXg8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSIjMTMzOTYwIi8+CiAgPHBhdGggZmlsbD0iIzRiOWFkYSIgZD0iTTEzIDU3bDMwIDE0IDMwLTE0djExTDQzIDgyIDEzIDY4eiIvPgogIDxwYXRoIGZpbGw9IiNiOWRmZmUiIGQ9Ik0xMyA0MGwzMCAxNCAzMC0xNHYxMUw0MyA2NSAxMyA1MXoiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTMgMzNsMzAtMTQgMzAgMTQtMzAgMTR6Ii8+CiAgPHBhdGggZmlsbD0iIzY3ZGZjYiIgc3Ryb2tlPSIjMTMzOTYwIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01MiAyOCA3MCA5bDE4IDE5SDc3djE5SDYzVjI4eiIvPgo8L3N2Zz4=">
 <style>*{box-sizing:border-box;min-width:0}
 :root{color-scheme:light;--ink:#142e36;--teal:#006c60;--mint:#e6f7ef;--muted:#526774;--line:#d6e1e1;--paper:#fff;--bg:#f4f7f7;--red:#9e3231;--gold:#874100;--sun:#fff3d9;--blue:#305381;--sky:#eaf2ff}
 body{margin:0;font:1rem/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
@@ -147,9 +147,56 @@ ol{padding-left:22px;margin:0}
   dialog{padding-inline:16px}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
+
+.lx-languages{display:inline-flex;align-items:center;gap:3px;max-width:100%;padding:3px;border-radius:10px;background:var(--langBg,#e9efed);border:1px solid var(--langLine,transparent)}
+.lx-languages button:is(#en,#zh){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;min-height:31px;height:auto;width:auto;cursor:pointer;line-height:1.4;font-size:13px;letter-spacing:0;font-weight:600;border-radius:7px;color:var(--langText,#34564c);background:none;border:1px solid transparent;box-shadow:none;padding:5px 11px;transition:background-color .15s}
+.lx-languages button:is(#en,#zh):hover{background:color-mix(in srgb,var(--langText,#34564c) 9%, transparent)}
+.lx-languages button:is(#en,#zh)[aria-pressed=true]{color:var(--langActive,#134535);background:var(--langSelect,white);box-shadow:0 1px 4px #122f371c,0 0 0 1px #122f3709}
+.lx-languages button:is(#en,#zh):focus-visible{outline:3px solid var(--langFocus,#357dc6);outline-offset:2px}
+@media(forced-colors:active){.lx-languages button:is(#en,#zh)[aria-pressed=true]{border-color:ButtonText;text-decoration:underline}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+:root{--ink:#142c4d;--teal:#1a599f;--mint:#eaf3ff;--muted:#50617b;--line:#d6e1ee;--bg:#f0f5fb;--blue:#25619a;--langBg:#eaf0f9;--langLine:#dce4f3;--langActive:#144878;--langText:#485b74}
+body{min-height:100vh;background:radial-gradient(ellipse at 74% 14%,#deecfc 0%,transparent 39%),linear-gradient(145deg,#f8fafd,#eaf2fa)}
+.wrap{width:min(1140px,92%)}
+.head{min-height:72px}
+.offline{color:#116e66}
+.intro{position:relative;padding:33px 0 25px;gap:24px}
+.intro>div{max-width:65ch}
+h1{letter-spacing:-.032em;line-height:1.26}
+.trail{width:205px;flex:none;margin-left:auto;margin-right:1rem}
+body.ready .trail{display:none}
+#inputs,#results{border-radius:16px;box-shadow:0 10px 22px #355a8510}
+#inputs{padding:22px}
+#pair{align-items:center}
+.drop{position:relative;min-height:237px;border:1.5px dashed #8cafd9;background:linear-gradient(135deg,#f7fbff,#e9f3fe)}
+.drop::before{position:absolute;left:17px;top:15px;content:'01';color:#436392;font:600 12px/1.4 Consolas,monospace;letter-spacing:.06em}
+#drop1{--accent:#116a68;background:linear-gradient(135deg,#f7fdfc,#e3f7f6);border-color:#79b4b8}
+#drop1::before{content:'02';color:#2a636a}
+#drop1:enabled:hover{background:#d8efea;border-color:#448c90}
+.choose{background:var(--accent);padding:10px 19px;border-radius:9px}
+.drop:enabled:hover .choose{background:#16395c}
+.droptext{gap:2px}
+.drop .pkg{width:91px;height:67px}
+#swap{box-shadow:0 4px 9px #2843670d}
+.folderLine{margin-top:19px}
+.folderLine .i{color:#4274ac}
+#demos{margin-top:20px}
+.demo #demos{background:#15365a;color:white;padding:12px 18px}
+.demo #demos button{background:#214974;border-color:#446892;color:#edfaff}
+.demo #demos button:hover{background:#245484}
+.demo #demos button[aria-pressed=true],.demo #demos #leave{background:#f4fbff;color:#154774;border-color:#f4fbff}
+.demo #demos .i{color:inherit}
+#filters button{border-radius:9px}
+#rows summary{border-radius:7px}
+#rows details[open] summary{background:#eaf4ff}
+#rows pre{background:#192d47;color:#e8f1fc;border-radius:10px;font:13px/1.7 Consolas,monospace}
+footer.wrap{padding-block:21px}
+@media(max-width:1090px){.trail{width:155px}.intro>div{max-width:55ch}.intro:has(#reset:not([hidden])) .trail{display:none}}
+@media(max-width:880px){.trail,.offline{display:none}.intro>div{max-width:none}.head{gap:12px}.drop:before{display:none}}
 </style>
 </head>
-<body>
+<body data-workspace="LXPackParallax">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
   <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
   <symbol id="guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></symbol>
@@ -174,22 +221,33 @@ ol{padding-left:22px;margin:0}
 </svg>
 <header><div class="wrap head">
   <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
-  <title>LXPackDelta</title>
-  <rect width="96" height="96" rx="24" fill="#093f40"/>
-  <path fill="#40c6aa" d="M13 57l30 14 30-14v11L43 82 13 68z"/>
-  <path fill="#95f3ce" d="M13 40l30 14 30-14v11L43 65 13 51z"/>
+  <title>LXPackParallax</title>
+  <rect width="96" height="96" rx="24" fill="#133960"/>
+  <path fill="#4b9ada" d="M13 57l30 14 30-14v11L43 82 13 68z"/>
+  <path fill="#b9dffe" d="M13 40l30 14 30-14v11L43 65 13 51z"/>
   <path fill="#fff" d="M13 33l30-14 30 14-30 14z"/>
-  <path fill="#ffc161" stroke="#093f40" stroke-width="4" stroke-linejoin="round" d="M52 28 70 9l18 19H77v19H63V28z"/>
-</svg></span>LXPackDelta</div>
-  <span class="offline"><svg class="i" aria-hidden="true"><use href="#lock"/></svg>离线 · 只读</span>
+  <path fill="#67dfcb" stroke="#133960" stroke-width="4" stroke-linejoin="round" d="M52 28 70 9l18 19H77v19H63V28z"/>
+</svg></span>LXPackParallax</div>
+  <div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div><span class="offline"><svg class="i" aria-hidden="true"><use href="#lock"/></svg>离线 · 只读</span>
   <button id="help" class="quiet"><svg class="i" aria-hidden="true"><use href="#guide"/></svg>使用帮助</button>
 </div></header>
 <main class="wrap">
-  <noscript>请在允许本地 JavaScript 的新版 Edge 或 Chrome 中打开此文件。</noscript>
+  <noscript>Enable JavaScript in a recent desktop browser. 请在允许本地 JavaScript 的新版 Edge 或 Chrome 中打开此文件。</noscript>
   <div class="intro">
     <div><h1>整合包升级对照器</h1>
     <p>分别放入两版 Modrinth <b>.mrpack</b> 文件，自动对照清单。文件留在本机，不运行模组。</p></div>
-    <button id="reset" class="quiet" hidden>重新开始</button>
+    <svg class="trail" viewBox="0 0 252 90" aria-hidden="true" fill="none">
+      <defs><linearGradient id="prism" x2="1" y2="1"><stop stop-color="#92c8f5"/><stop offset="1" stop-color="#3369c0"/></linearGradient></defs>
+      <g stroke="#b6cde6" stroke-width="1.5"><path d="M4 56 62 27 118 55l-56 27Z"/><path d="m129 56 58-29 56 28-56 27Z"/></g>
+      <g fill="url(#prism)" stroke="#fff" stroke-width="2" stroke-linejoin="round">
+        <path d="m20 47 42-21 42 21v7L62 75 20 54Z"/><path d="m20 35 42-21 42 21v7L62 63 20 42Z"/>
+        <path d="m145 47 42-21 42 21v7l-42 21-42-21Z"/><path d="m145 35 42-21 42 21v7l-42 21-42-21Z"/>
+        <path d="m145 23 42-21 42 21v7l-42 21-42-21Z" fill="#4dbcb1"/>
+        <path d="m20 35 42-21 42 21-42 21Z" fill="#c8dffc"/><path d="m145 23 42-21 42 21-42 21Z" fill="#9ce4dd"/>
+      </g>
+      <path d="M110 44h25l-6-6m6 6-6 6" stroke="#275aab" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <button id="reset"  class="quiet" hidden>重新开始</button>
   </div>
   <section id="demos" aria-label="虚构演示">
     <strong id="demoLabel">没有文件？试试虚构样本</strong>
@@ -234,7 +292,7 @@ ol{padding-left:22px;margin:0}
       <div><h2>对照结果</h2><p id="overview"></p></div>
       <button id="export" class="primary"><svg class="i" aria-hidden="true"><use href="#download"/></svg>导出完整报告</button>
     </div>
-    <p id="exportNote">中文 TXT 包含文件名和散列，分享前请检查。</p>
+    <p id="exportNote">TXT 包含文件名和散列，分享前请检查。</p>
     <div id="environment"></div>
     <div id="warnings"></div>
     <div class="toolbar">
@@ -249,7 +307,7 @@ ol{padding-left:22px;margin:0}
     <button id="more" hidden>再显示 50 组</button>
   </section>
 </main>
-<footer class="wrap"><span id="disclaimer"></span><span>LXPackDelta · v0.1.0</span></footer>
+<footer class="wrap"><span id="disclaimer"></span><span>LXPackParallax · v0.2.0</span></footer>
 <dialog aria-labelledby="guideHeading">
   <div class="heading"><h2 id="guideHeading">使用帮助</h2><button id="close" aria-label="关闭帮助"><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button></div>
   <h3>第一次使用</h3>
@@ -265,7 +323,7 @@ ol{padding-left:22px;margin:0}
   <p>请用新版 Edge 或 Chrome。每包限 2 GiB，支持普通 ZIP 的 stored 和 deflate 清单，清单压缩前后限 8 MiB、最多 10,000 项。损坏时重新下载原包，不要直接改后缀。</p>
   <p>“重新开始”清空当前页面的选择，关闭也不会保存进度。升级前备份整个实例，另建副本测试。异常时退出游戏，回到原实例和备份存档。</p>
   <h3>关于与许可</h3>
-  <p id="about"></p><p>项目维护与反馈 · github.com/xytlx/LXPackDelta</p>
+  <p id="about"></p><p>项目维护与反馈 · github.com/xytlx/LXPackParallax</p>
   <pre>MIT License
 
 Copyright (c) 2026 xytlx
@@ -289,10 +347,116 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
 </dialog>
 <script type="module">
+const lxKey='LXPackParallax.language';
+function firstLanguage() {
+  try { return localStorage.getItem(lxKey)==='zh-CN'?'zh-CN':'en' } catch { return 'en' }
+}
+function rememberLanguage(code) {
+  try { localStorage.setItem(lxKey,code) } catch { /* Storage is optional, including for local files. */ }
+}
+function updateSwitch(english) {
+  document.documentElement.lang=english?'en':'zh-CN';
+  document.getElementById('en').setAttribute('aria-pressed',String(english));
+  document.getElementById('zh').setAttribute('aria-pressed',String(!english));
+  document.querySelector('.lx-languages').setAttribute('aria-label',english?'Language':'语言');
+}
+
+// Bind only the initial page copy. User text, imported files and generated results are never traversed.
+const lxPage={
+  "LXPackParallax · 整合包升级对照器": "LXPackParallax · Compare modpacks",
+  "离线 · 只读": "Offline · Read only",
+  "使用帮助": "Help",
+  "请在允许本地 JavaScript 的新版 Edge 或 Chrome 中打开此文件。": "Open in a recent version of Edge or Chrome with local JavaScript enabled.",
+  "整合包升级对照器": "Compare modpack versions",
+  "分别放入两版 Modrinth": "Choose two Modrinth",
+  "文件，自动对照清单。文件留在本机，不运行模组。": " files. Compare their manifests locally without running any mods.",
+  "重新开始": "Start over",
+  "虚构演示": "Sample comparison",
+  "没有文件？试试虚构样本": "Try an example",
+  "日常升级": "Version update",
+  "更换加载器": "Loader change",
+  "个人模组": "Extra mods",
+  "返回我的文件": "Back to my files",
+  "选择整合包": "Choose modpacks",
+  "旧版整合包": "Current version",
+  "拖入当前使用的 .mrpack": "Drop your existing .mrpack here",
+  "选择旧版文件": "Choose current file",
+  "交换旧版和新版": "Swap current and new versions",
+  "新版整合包": "New version",
+  "拖入准备升级的 .mrpack": "Drop your next .mrpack here",
+  "选择新版文件": "Choose new file",
+  "核对个人模组": "Check for extra mods",
+  "可选": "Optional",
+  "只读 mods 顶层 JAR，查找可能另加的文件。": "Compare top-level JAR files in your mods folder.",
+  "选择 mods 文件夹": "Choose mods folder",
+  "取消核对": "Stop checking",
+  "对照结果": "Comparison",
+  "导出完整报告": "Export full report",
+  "TXT 包含文件名和散列，分享前请检查。": "The TXT includes filenames and hashes. Check before sharing.",
+  "整合包清单": "Pack files",
+  "个人模组核对": "Extra mods",
+  "搜索文件名、项目编号或散列": "Find a filename, project ID or hash",
+  "筛选分类": "Filter by change",
+  "再显示 50 组": "Show 50 more groups",
+  "关闭帮助": "Close help",
+  "第一次使用": "First time here?",
+  "准备同一整合包的旧版、新版 .mrpack 原包，无需解压。没有原包可先试虚构样本。": "Use two original .mrpack files for different versions of one pack. Leave them compressed. Try a sample if needed.",
+  "每边点选或拖入一份，放反可点中间的交换按钮。点已选区域可换包。出错后重新选这一边即可。": "Select or drop a file on each side. Swap them if the order is wrong. Select a side again to replace its file or retry an import.",
+  "先看游戏和加载器，再选分类，展开每一组看证据。导出会保存全部结果到浏览器下载位置，包含本地核对的文件名。": "Check the game and loader first. Filter and open a group to see the evidence. The full report includes local filenames. Find it in browser downloads.",
+  "如何理解结果": "Reading the results",
+  "比较清单中的全部文件，含可选项与服务端项。项目编号取自特定 Modrinth 下载地址。相同散列支持辨认更名，同项目且散列改变计为更新，版本方向由你指定。多重候选、冲突、证据不足要逐项核对。": "All files in the manifest are included, even optional and server files. Only certain Modrinth URLs provide a project ID. Hashes can indicate renames. The same project with changed hashes suggests an update. Choose the order yourself. Review conflicts and ambiguous matches.",
+  "新增、移除表示只在一份清单里找到。网页不验证下载地址和清单真伪，不检查覆盖文件内容、实际安装或运行兼容性。": "Added and removed refer only to these manifests. The tool cannot verify URLs, authenticity, override contents, installed files or compatibility.",
+  "可选的 mods 文件夹": "Optional mods folder",
+  "直接选择名为 mods 的目录。浏览器可能提示“上传”，网页只在本机读取顶层 JAR 计算 SHA-512，不会发送文件。单个超过 32 MiB、累计超过 512 MiB 或无法读取时保留文件名待核对。目录最多 10,000 项、顶层最多 2,000 个 JAR。": "Choose the folder named mods. The browser may call this an upload. JAR files stay here for local SHA-512 checks. Files over 32 MiB, unreadable files and files beyond the 512 MiB total keep their name only. Up to 10,000 items and 2,000 top-level JARs.",
+  "出错或想重来": "Recovering from errors",
+  "请用新版 Edge 或 Chrome。每包限 2 GiB，支持普通 ZIP 的 stored 和 deflate 清单，清单压缩前后限 8 MiB、最多 10,000 项。损坏时重新下载原包，不要直接改后缀。": "Use a recent Edge or Chrome. Limit 2 GiB per pack. Stored or deflated manifests up to 8 MiB before and after compression and 10,000 entries are supported. Download damaged files again. Changing the extension will not repair them.",
+  "“重新开始”清空当前页面的选择，关闭也不会保存进度。升级前备份整个实例，另建副本测试。异常时退出游戏，回到原实例和备份存档。": "Start over clears your selections. Closing loses progress. Back up the entire instance and saved games. Test a copy before upgrading. If problems occur, exit and return to your original instance and backups.",
+  "关于与许可": "About and license",
+  "项目维护与反馈 · github.com/xytlx/LXPackParallax": "Support · github.com/xytlx/LXPackParallax"
+};
+let lxEnglish=typeof document!=='undefined' && firstLanguage()==='en';
+function lx(english,chinese) { return lxEnglish?english:chinese }
+function lxInstall(onChange) {
+  const setters=[];
+  function bind(value,put) {
+    const key=value.trim();
+    if (!Object.hasOwn(lxPage,key)) return;
+    const target=value.replace(key,()=>lxPage[key]);
+    setters.push(()=>put(lx(target,value)));
+  }
+  const tree=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node=tree.nextNode())) {
+    const ref=node;
+    if (!ref.parentElement.closest('svg,script,style,code,pre,textarea,[contenteditable],.lx-languages'))
+      bind(ref.data,v=>ref.data=v);
+  }
+  for (const el of document.querySelectorAll('[title],[aria-label],[placeholder],[alt],[label],[aria-description],[data-tip],[data-title]')) {
+    for(const key of ['title','aria-label','placeholder','alt','label','aria-description','data-tip','data-title']) {
+      if (el.hasAttribute(key)) bind(el.getAttribute(key),v=>el.setAttribute(key,v));
+    }
+  }
+  function apply() {
+    updateSwitch(lxEnglish);
+    for(const set of setters) set();
+  }
+  apply();
+  for (const id of ['en','zh']) {
+    document.getElementById(id).addEventListener('click',()=>{
+      if (lxEnglish===(id==='en')) return;
+      lxEnglish=id==='en';
+      rememberLanguage(lx('en','zh-CN'));
+      apply();
+      onChange();
+    });
+  }
+}
+
+
 // Read just the central directory, root index and its local header. ZIP32 only.
 const LIMIT = 8 * 1024 * 1024
 const INDEX = 'modrinth.index.json'
-const badZIP = 'ZIP 目录损坏或格式不支持。请重新下载完整的 .mrpack。'
+const badZIP = lx("Invalid or unsupported ZIP directory. Download the complete .mrpack again.","ZIP 目录损坏或格式不支持。请重新下载完整的 .mrpack。")
 
 async function section(file, start, length) {
   if (start < 0 || start + length > file.size) throw Error(badZIP)
@@ -314,7 +478,7 @@ function checksum(data) {
 async function inflate(blob, size) {
   let decoder
   try { decoder = new DecompressionStream('deflate-raw') }
-  catch { throw Error('浏览器无法解压此清单。请用新版 Edge 或 Chrome 打开网页。') }
+  catch { throw Error(lx("This browser cannot decompress the manifest. Try a recent version of Edge or Chrome.","浏览器无法解压此清单。请用新版 Edge 或 Chrome 打开网页。")) }
   // Bound each input chunk before the decoder can queue expanded output.
   const compressed = new Uint8Array(await blob.arrayBuffer())
   let offset = 0
@@ -330,21 +494,21 @@ async function inflate(blob, size) {
   while (true) {
     let chunk
     try { chunk = await stream.read() }
-    catch { throw Error('清单解压失败。请重新下载整合包。') }
+    catch { throw Error(lx("Manifest decompression failed. Download the pack again.","清单解压失败。请重新下载整合包。")) }
     if (chunk.done) break
     if (used + chunk.value.length > size) {
       stream.cancel().catch(() => {})
-      throw Error('解压长度超过清单声明值。')
+      throw Error(lx("Decompressed length exceeds the declared size.","解压长度超过清单声明值。"))
     }
     result.set(chunk.value, used)
     used += chunk.value.length
   }
-  if (used !== size) throw Error('解压长度与清单声明不符。')
+  if (used !== size) throw Error(lx("Decompressed length does not match the declared size.","解压长度与清单声明不符。"))
   return result
 }
 
 async function directory(file) {
-  if (file.size > 2 ** 31) throw Error('单个整合包限 2 GiB。')
+  if (file.size > 2 ** 31) throw Error(lx("Each pack must be 2 GiB or less.","单个整合包限 2 GiB。"))
   const start = Math.max(0, file.size - 65557)
   const tail = await section(file, start, file.size - start)
   let at = tail.bytes.length - 22
@@ -353,8 +517,8 @@ async function directory(file) {
   if (at < 0) throw Error(badZIP)
   const count = tail.u16(at + 10), length = tail.u32(at + 12), offset = tail.u32(at + 16)
   if (tail.u32(at + 4) || count !== tail.u16(at + 8) || count === 65535 ||
-      offset + length !== start + at) throw Error('不支持分卷、ZIP64 或残缺的 ZIP 目录。')
-  if (length > 2 * LIMIT || count > 30000) throw Error('ZIP 目录限 16 MiB、30,000 项。')
+      offset + length !== start + at) throw Error(lx("Split, ZIP64 and incomplete ZIP directories are unsupported.","不支持分卷、ZIP64 或残缺的 ZIP 目录。"))
+  if (length > 2 * LIMIT || count > 30000) throw Error(lx("ZIP directory limit is 16 MiB and 30,000 entries.","ZIP 目录限 16 MiB、30,000 项。"))
   const dir = await section(file, offset, length)
   const decode = new TextDecoder('utf-8', {ignoreBOM:true})
   const overrides = []
@@ -366,7 +530,7 @@ async function directory(file) {
     if (next > length) throw Error(badZIP)
     const name = decode.decode(dir.bytes.subarray(pos + 46, end))
     if (name === INDEX) {
-      if (found) throw Error('根目录有重复的 modrinth.index.json。请换用原始包。')
+      if (found) throw Error(lx("Duplicate modrinth.index.json at the root. Choose the original pack.","根目录有重复的 modrinth.index.json。请换用原始包。"))
       found = {flags:dir.u16(pos + 8), method:dir.u16(pos + 10), crc:dir.u32(pos + 16),
         compressed:dir.u32(pos + 20), size:dir.u32(pos + 24), header:dir.u32(pos + 42)}
     }
@@ -375,34 +539,35 @@ async function directory(file) {
     pos = next
   }
   if (pos !== length) throw Error(badZIP)
-  if (!found) throw Error('根目录缺少 modrinth.index.json。请选 Modrinth 的 .mrpack 原包。')
+  if (!found) throw Error(lx("Missing modrinth.index.json at the root. Choose an original Modrinth .mrpack.","根目录缺少 modrinth.index.json。请选 Modrinth 的 .mrpack 原包。"))
   return {...found, offset, overrides}
 }
 
 async function readArchive(file) {
   const {flags, method, crc, compressed, size, header, offset, overrides} = await directory(file)
-  if (flags & 0x2041) throw Error('无法读取加密清单。请换用未加密的整合包。')
-  if (flags & ~0x080e) throw Error('清单使用了不支持的 ZIP 标志。请换用普通压缩包。')
-  if (method !== 0 && method !== 8) throw Error('清单压缩方式不支持。仅支持 stored 和 deflate。')
-  if (size > LIMIT || compressed > LIMIT) throw Error('清单压缩前后均限 8 MiB。')
-  if (method === 0 && compressed !== size) throw Error('清单存储长度不符合声明。')
+  if (flags & 0x2041) throw Error(lx("Encrypted manifest. Choose an unencrypted pack.","无法读取加密清单。请换用未加密的整合包。"))
+  if (flags & ~0x080e) throw Error(lx("Unsupported ZIP flags. Choose a standard ZIP archive.","清单使用了不支持的 ZIP 标志。请换用普通压缩包。"))
+  if (method !== 0 && method !== 8) throw Error(lx("Use a stored or deflated manifest.","清单压缩方式不支持。仅支持 stored 和 deflate。"))
+  if (size > LIMIT || compressed > LIMIT) throw Error(lx("Manifest size must be within 8 MiB before and after compression.","清单压缩前后均限 8 MiB。"))
+  if (method === 0 && compressed !== size) throw Error(lx("Stored manifest length differs from the declaration.","清单存储长度不符合声明。"))
   const h = await section(file, header, 30)
   const begin = header + 30 + h.u16(26) + h.u16(28)
   if (begin + compressed > offset || h.u32(0) !== 0x04034b50) throw Error(badZIP)
   if (h.u16(6) !== flags || h.u16(8) !== method || h.u16(26) !== INDEX.length ||
       (!(flags & 8) && (h.u32(14) !== crc || h.u32(18) !== compressed || h.u32(22) !== size)) ||
       new TextDecoder().decode((await section(file, header + 30, INDEX.length)).bytes) !== INDEX)
-    throw Error('ZIP 目录与清单头不一致。请换用原始包。')
+    throw Error(lx("ZIP directory and manifest headers disagree. Use the original pack.","ZIP 目录与清单头不一致。请换用原始包。"))
   const blob = file.slice(begin, begin + compressed)
   const bytes = method ? await inflate(blob, size) : new Uint8Array(await blob.arrayBuffer())
-  if (checksum(bytes) !== crc) throw Error('清单校验失败。请重新下载整合包。')
+  if (checksum(bytes) !== crc) throw Error(lx("Manifest verification failed. Download the pack again.","清单校验失败。请重新下载整合包。"))
   let source, index
   try { source = new TextDecoder('utf-8', {fatal:true}).decode(bytes) }
-  catch { throw Error('清单需要 UTF-8 编码。') }
+  catch { throw Error(lx("Manifest text must be UTF-8.","清单需要 UTF-8 编码。")) }
   try { index = JSON.parse(source) }
-  catch { throw Error('清单 JSON 损坏。请重新下载或联系整合包作者。') }
+  catch { throw Error(lx("Invalid manifest JSON. Download the pack again or contact its author.","清单 JSON 损坏。请重新下载或联系整合包作者。")) }
   return {index, overrides}
 }
+
 
 const isObject = x => x !== null && typeof x === 'object' && !Array.isArray(x)
 const safeText = (x, max = 180) => typeof x === 'string' && x.length <= max && x.trim() &&
@@ -425,40 +590,40 @@ function projectIds(urls) {
 function item(file, i) {
   const path = file?.path
   if (!safeText(path, 700) || /[:\\]/.test(path) || path.split('/').some(p => !p || p === '.' || p === '..'))
-    throw Error('清单第 ' + (i+1) + ' 项路径无效。请换用原始整合包。')
+    throw Error(lx("Manifest entry ","清单第 ") + (i+1) + lx(" has an invalid path. Use the original pack."," 项路径无效。请换用原始整合包。"))
   const ids = projectIds(file.downloads)
   const hash = (value, length) => typeof value === 'string' && value.length === length &&
     /^[a-f0-9]+$/i.test(value) ? value.toLowerCase() : null
   const side = key => {
-    if (file.env !== undefined && !isObject(file.env)) return '未知'
+    if (file.env !== undefined && !isObject(file.env)) return lx("unknown","未知")
     const value = file.env?.[key]
-    if (value === undefined || value === 'required') return '必需'
-    if (value === 'unsupported') return '不支持'
-    return value === 'optional' ? '可选' : '未知'
+    if (value === undefined || value === 'required') return lx("required","必需")
+    if (value === 'unsupported') return lx("unsupported","不支持")
+    return value === 'optional' ? lx("Optional","可选") : lx("unknown","未知")
   }
   return {path, ids, id:ids.length === 1 ? ids[0] : null,
     sha1:hash(file.hashes?.sha1,40), sha512:hash(file.hashes?.sha512,128),
     size:Number.isSafeInteger(file.fileSize) && file.fileSize >= 0 ? file.fileSize : null,
-    env:'客户端' + side('client') + ' · 服务端' + side('server')}
+    get env() { return lx("Client ","客户端") + side('client') + lx(" · Server "," · 服务端") + side('server') }}
 }
 
 function prepare(index, overrides = []) {
   if (!isObject(index) || index.formatVersion !== 1 || index.game !== 'minecraft')
-    throw Error('仅支持格式 1 的 Modrinth 游戏整合包清单。')
+    throw Error(lx("Only format 1 Modrinth game manifests are supported.","仅支持格式 1 的 Modrinth 游戏整合包清单。"))
   const {name, versionId, dependencies, files} = index
   if (!safeText(name) || !safeText(versionId) || !isObject(dependencies) ||
       Object.keys(dependencies).length > 60 || !Object.entries(dependencies).every(([k,v]) => safeText(k) && safeText(v)) ||
       !Array.isArray(files) || files.length > 10000)
-    throw Error('请检查清单的名称、版本、依赖和文件列表。每包最多 10,000 项、60 个依赖。')
+    throw Error(lx("Check name, version, dependencies and files. Limit 10,000 files and 60 dependencies per pack.","请检查清单的名称、版本、依赖和文件列表。每包最多 10,000 项、60 个依赖。"))
   const entries = files.map(item)
   return {name, version:versionId, dependencies, entries, overrides, mods:entries.filter(f=>isMod(f.path)).length}
 }
 
-const labels = {uncertain:'不确定', update:'更新', rename:'更名', add:'新增', remove:'移除', same:'未变'}
-const localLabels = {personal:'可能另加', check:'待核对', listed:'散列命中'}
+const labels = {get uncertain() { return lx("Uncertain","不确定") }, get update() { return lx("Updated","更新") }, get rename() { return lx("Renamed","更名") }, get add() { return lx("Added","新增") }, get remove() { return lx("Removed","移除") }, get same() { return lx("Unchanged","未变") }}
+const localLabels = {get personal() { return lx("Possible extra","可能另加") }, get check() { return lx("Review","待核对") }, get listed() { return lx("Hash match","散列命中") }}
 function envName(key) {
-  const names = new Map([['minecraft','游戏'],['fabric-loader','Fabric 加载器'],['quilt-loader','Quilt 加载器'],
-    ['forge','Forge 加载器'],['neoforge','NeoForge 加载器']])
+  const names = new Map([['minecraft',lx("Game","游戏")],['fabric-loader',lx("Fabric loader","Fabric 加载器")],['quilt-loader',lx("Quilt loader","Quilt 加载器")],
+    ['forge',lx("Forge loader","Forge 加载器")],['neoforge',lx("NeoForge loader","NeoForge 加载器")]])
   return names.get(key) ?? key
 }
 
@@ -511,26 +676,26 @@ function decide(group) {
   const a = group.old[0], b = group.new[0]
   const unsure = reason => ['uncertain',reason]
   if (group.old.length > 1 || group.new.length > 1)
-    return unsure('项目、散列、路径或相近文件名指向多个候选，无法一一对应。')
-  if (a?.ids.length > 1 || b?.ids.length > 1) return unsure('同一项的下载地址声明了多个项目。')
-  if (!a) return ['add','仅新版清单列出，未找到旧版对应项。']
-  if (!b) return ['remove','仅旧版清单列出。可能改名或改为随包提供，请保留原件核对。']
-  if (a.id && b.id && a.id !== b.id) return unsure('项目编号冲突，即使同名或散列相同也需核对。')
+    return unsure(lx("Multiple candidates share an ID, hash, path or similar filename. Review the group.","项目、散列、路径或相近文件名指向多个候选，无法一一对应。"))
+  if (a?.ids.length > 1 || b?.ids.length > 1) return unsure(lx("Download URLs point to more than one project.","同一项的下载地址声明了多个项目。"))
+  if (!a) return ['add',lx("Listed in the new manifest only.","仅新版清单列出，未找到旧版对应项。")]
+  if (!b) return ['remove',lx("Listed in the old manifest only. Keep the file and check whether it was renamed or bundled.","仅旧版清单列出。可能改名或改为随包提供，请保留原件核对。")]
+  if (a.id && b.id && a.id !== b.id) return unsure(lx("Conflicting project IDs. Check even if names or hashes match.","项目编号冲突，即使同名或散列相同也需核对。"))
   const common = ['sha512','sha1'].filter(k=>a[k] && b[k])
   const equal = common.filter(k=>a[k] === b[k])
   const project = a.id && a.id === b.id
   if (equal.length && (equal.length !== common.length || (a.size != null && b.size != null && a.size !== b.size)))
-    return unsure('散列或文件大小证据互相矛盾。')
-  if (a.env !== b.env || a.env.includes('未知')) return unsure('客户端或服务端的适用条件已变或未知。')
-  const basis = common.map(k=>k === 'sha512' ? 'SHA-512' : 'SHA-1').join('、')
+    return unsure(lx("Conflicting hashes or file sizes.","散列或文件大小证据互相矛盾。"))
+  if (a.env !== b.env || a.env.includes(lx("unknown","未知"))) return unsure(lx("Client or server requirements changed or are unknown.","客户端或服务端的适用条件已变或未知。"))
+  const basis = common.map(k=>k === 'sha512' ? 'SHA-512' : 'SHA-1').join(lx(', ','、'))
   if (equal.length) return a.path === b.path
-    ? ['same','路径与 ' + basis + ' 散列相同。']
-    : ['rename',basis + ' 散列相同，仅路径或名称改变。']
+    ? ['same',lx("Same path and ","路径与 ") + basis + lx(" hashes."," 散列相同。")]
+    : ['rename',basis + lx(" hashes match. Only the path or name changed."," 散列相同，仅路径或名称改变。")]
   if (project && common.length)
-    return ['update','同一项目的 ' + basis + ' 散列不同' + (a.path !== b.path ? '，文件也已更名。' : '。')]
-  if (project) return unsure('项目相同，缺少可比较的散列。')
-  if (fold(a.path) === fold(b.path)) return unsure('路径相同或仅大小写不同，无法确认项目及内容一致。')
-  return unsure('文件名相近，缺少相同项目编号或相同散列。')
+    return ['update',lx("Same project with different ","同一项目的 ") + basis + lx(" hashes"," 散列不同") + (a.path !== b.path ? lx(". The file was also renamed.","，文件也已更名。") : lx('.','。'))]
+  if (project) return unsure(lx("Same project without comparable hashes.","项目相同，缺少可比较的散列。"))
+  if (fold(a.path) === fold(b.path)) return unsure(lx("Paths are equal or differ only in case. Project and content could not be confirmed.","路径相同或仅大小写不同，无法确认项目及内容一致。"))
+  return unsure(lx("Similar filenames without matching project IDs or hashes.","文件名相近，缺少相同项目编号或相同散列。"))
 }
 
 function compare(a,b) {
@@ -547,17 +712,17 @@ function compare(a,b) {
 }
 
 async function scanFolder(files, progress = ()=>{}, cancelled = ()=>false) {
-  if (files.length > 10000) throw Error('目录超过 10,000 项。请只选 mods 文件夹。')
+  if (files.length > 10000) throw Error(lx("Over 10,000 items. Choose only the mods folder.","目录超过 10,000 项。请只选 mods 文件夹。"))
   const jars = []
   for (const file of files) {
     const path = file.webkitRelativePath.split('/')
-    if (fold(path[0]) !== 'mods') throw Error('请直接选名为 mods 的文件夹，别选上层目录。')
+    if (fold(path[0]) !== 'mods') throw Error(lx("Select the mods folder directly, not its parent.","请直接选名为 mods 的文件夹，别选上层目录。"))
     if (path.length === 2 && /\.jar$/i.test(file.name)) {
-      if (!safeText(file.name,700)) throw Error('有异常文件名，无法安全显示。请跳过文件夹。')
+      if (!safeText(file.name,700)) throw Error(lx("Unusual filename could not be displayed safely. Skip this folder.","有异常文件名，无法安全显示。请跳过文件夹。"))
       jars.push(file)
     }
   }
-  if (!jars.length || jars.length > 2000) throw Error('请选择顶层含 1 到 2,000 个 JAR 的 mods 文件夹。')
+  if (!jars.length || jars.length > 2000) throw Error(lx("Choose a mods folder with 1 to 2,000 top-level JARs.","请选择顶层含 1 到 2,000 个 JAR 的 mods 文件夹。"))
   const out = []
   let remaining = 512 * 1024 * 1024
   for (const jar of jars) {
@@ -593,16 +758,17 @@ function inspectLocal(a,b,local) {
     const path = fold('mods/'+name)
     const result = (kind,reason)=>({kind,name,sha512,reason})
     if (indexes.some(index=>index.get(sha512) === null))
-      return result('check','同一清单内多个 JAR 的 SHA-512 匹配，请用散列搜索核对。')
-    const hits = indexes.map((index,i)=>index.has(sha512) ? (i ? '新版 ' : '旧版 ')+index.get(sha512) : '').filter(Boolean)
-    if (hits.length) return result('listed','SHA-512 匹配 ' + hits.join('、') + '。')
-    if (overrides.has(path)) return result('check','覆盖目录里有同名文件，未比较其内容。')
-    if (!sha512) return result('check','未取得散列，可能超限、不可读或浏览器不支持。')
-    if (known.has(stem(path))) return result('check','清单里有同名或近似名，未匹配 SHA-512。')
-    if (incomplete) return result('check','部分模组未声明有效的 SHA-512，无法排除已改名的清单文件。')
-    return result('personal','两份清单均未匹配名称或 SHA-512，也可能是改版、改名或随包文件。')
+      return result('check',lx("Several JARs share a SHA-512 hash in a manifest. Search by hash to review.","同一清单内多个 JAR 的 SHA-512 匹配，请用散列搜索核对。"))
+    const hits = indexes.map((index,i)=>index.has(sha512) ? (i ? lx("new ","新版 ") : lx("current ","旧版 "))+index.get(sha512) : '').filter(Boolean)
+    if (hits.length) return result('listed',lx("SHA-512 matches ","SHA-512 匹配 ") + hits.join(lx(', ','、')) + lx('.','。'))
+    if (overrides.has(path)) return result('check',lx("A file with the same name is in overrides. Its content was not compared.","覆盖目录里有同名文件，未比较其内容。"))
+    if (!sha512) return result('check',lx("Hash unavailable due to size, read error or browser support.","未取得散列，可能超限、不可读或浏览器不支持。"))
+    if (known.has(stem(path))) return result('check',lx("Similar name in a manifest without a matching SHA-512.","清单里有同名或近似名，未匹配 SHA-512。"))
+    if (incomplete) return result('check',lx("Missing SHA-512 values. A renamed file may be present.","部分模组未声明有效的 SHA-512，无法排除已改名的清单文件。"))
+    return result('personal',lx("No name or SHA-512 match. The file may have changed, been renamed or bundled.","两份清单均未匹配名称或 SHA-512，也可能是改版、改名或随包文件。"))
   })
 }
+
 
 
 
@@ -610,7 +776,7 @@ function inspectLocal(a,b,local) {
 function sample(i) {
   const env = {minecraft:'1.20.1','fabric-loader':'0.15.1'}
   function version(versionId, files, dependencies = env) {
-    return prepare({name:['雾港日记','远山手札','灯塔工坊'][i], game:'minecraft',
+    return prepare({name:[lx("Fog Harbor","雾港日记"),lx("Distant Hills","远山手札"),lx("Beacon Workshop","灯塔工坊")][i], game:'minecraft',
       formatVersion:1,versionId,files,dependencies})
   }
   function mod(name, digit, id) {
@@ -639,24 +805,25 @@ function sample(i) {
 
 
 
-const disclaimer = '非官方独立工具，由 xytlx 提供。与 Mojang、Microsoft、Modrinth 和 Prism Launcher 无关联，未经其批准或背书。'
-const caution = '移除只表示旧版清单曾列出。请先备份整个实例和存档，在副本中核对，切勿据此直接删文件。'
+
+const disclaimer = () => lx("Independent tool from xytlx. No affiliation with or endorsement by Mojang, Microsoft, Modrinth or Prism Launcher.","非官方独立工具，由 xytlx 提供。与 Mojang、Microsoft、Modrinth 和 Prism Launcher 无关联，未经其批准或背书。")
+const caution = () => lx("Removed means absent from the new manifest. Keep your files, back up the instance and saved games and test a copy.","移除只表示旧版清单曾列出。请先备份整个实例和存档，在副本中核对，切勿据此直接删文件。")
 
 function packTitle(pack) {
   return pack.name + ' · ' + pack.version
 }
 
 function fileEvidence(f) {
-  return [f.path,'项目编号  ' + (f.ids.join(' / ') || '未识别'),
-    'SHA-512  ' + (f.sha512 || '不可用'),'SHA-1  ' + (f.sha1 || '不可用'),
-    '大小  ' + (f.size === null ? '未声明' : f.size+' 字节'),f.env].join('\n')
+  return [f.path,lx("Project ID  ","项目编号  ") + (f.ids.join(' / ') || lx("unrecognized","未识别")),
+    'SHA-512  ' + (f.sha512 || lx("unavailable","不可用")),'SHA-1  ' + (f.sha1 || lx("unavailable","不可用")),
+    lx("Size  ","大小  ") + (f.size === null ? lx("unspecified","未声明") : f.size+lx(" bytes"," 字节")),f.env].join('\n')
 }
 
 function evidence(row) {
-  if (row.name) return row.reason + '\n本地 SHA-512  ' + (row.sha512 || '未取得')
+  if (row.name) return row.reason + lx("\nLocal SHA-512  ","\n本地 SHA-512  ") + (row.sha512 || lx("unavailable","未取得"))
   const lines = [row.reason]
-  for (const [title,items] of [['旧版',row.old],['新版',row.new]]) {
-    lines.push('', title + ' · ' + items.length + ' 项')
+  for (const [title,items] of [[lx("current","旧版"),row.old],[lx("new","新版"),row.new]]) {
+    lines.push('', title + ' · ' + items.length + lx(" files"," 项"))
     for (const f of items) lines.push(fileEvidence(f))
   }
   return lines.join('\n')
@@ -664,31 +831,32 @@ function evidence(row) {
 
 function warnings(a,b) {
   const notes = []
-  if (a.name !== b.name) notes.push('两份整合包名称不同，请确认选对了版本。')
-  if (a.version === b.version && a.name === b.name) notes.push('名称和版本号相同，请确认没有重复选择。')
-  if (!a.dependencies.minecraft || !b.dependencies.minecraft) notes.push('游戏版本信息不完整。')
-  if (a.overrides.length || b.overrides.length) notes.push('覆盖目录另含 JAR，旧版 '+a.overrides.length+
-    ' 个，新版 '+b.overrides.length+' 个。未比较其内容，请单独核对。')
+  if (a.name !== b.name) notes.push(lx("Pack names differ. Check your selections.","两份整合包名称不同，请确认选对了版本。"))
+  if (a.version === b.version && a.name === b.name) notes.push(lx("Identical names and versions. Check whether you picked the same pack twice.","名称和版本号相同，请确认没有重复选择。"))
+  if (!a.dependencies.minecraft || !b.dependencies.minecraft) notes.push(lx("Incomplete game version information.","游戏版本信息不完整。"))
+  if (a.overrides.length || b.overrides.length) notes.push(lx("Additional JARs in overrides. Current ","覆盖目录另含 JAR，旧版 ")+a.overrides.length+
+    lx(", new "," 个，新版 ")+b.overrides.length+lx(". Check their contents separately."," 个。未比较其内容，请单独核对。"))
   if ([a,b].some(p=>p.entries.some(f=>!f.sha512 || !f.sha1)))
-    notes.push('部分文件缺少有效散列，仅使用可用证据。')
+    notes.push(lx("Some files lack valid hashes. Only available evidence was used.","部分文件缺少有效散列，仅使用可用证据。"))
   return notes
 }
 
 function report(a,b,local,demo) {
   const {rows,env} = compare(a,b)
-  const lines = ['LXPackDelta 整合包升级对照报告'+(demo ? '（虚构演示）' : ''),disclaimer,'',
-    '旧版  '+packTitle(a)+' · '+a.entries.length+' 项','新版  '+packTitle(b)+' · '+b.entries.length+' 项',
-    caution,'仅比较清单声明，覆盖目录内容、实际安装和运行兼容性均未验证。',...warnings(a,b),'','游戏与加载器']
-  for (const x of env) lines.push(envName(x.key)+'  '+(x.old ?? '未声明')+' → '+(x.new ?? '未声明'))
-  lines.push('','文件清单 · 按组计数',Object.entries(labels).map(([k,v])=>
+  const lines = [lx("LXPackParallax modpack comparison","LXPackParallax 整合包升级对照报告")+(demo ? lx(" (sample)","（虚构演示）") : ''),disclaimer(),'',
+    lx("Current  ","旧版  ")+packTitle(a)+' · '+a.entries.length+lx(" files"," 项"),lx("New  ","新版  ")+packTitle(b)+' · '+b.entries.length+lx(" files"," 项"),
+    caution(),lx("Only manifest declarations are compared. Overrides, actual installations and compatibility have not been verified.","仅比较清单声明，覆盖目录内容、实际安装和运行兼容性均未验证。"),...warnings(a,b),'',lx("Game and loaders","游戏与加载器")]
+  for (const x of env) lines.push(envName(x.key)+'  '+(x.old ?? lx("unspecified","未声明"))+' → '+(x.new ?? lx("unspecified","未声明")))
+  lines.push('',lx("Manifest file groups","文件清单 · 按组计数"),Object.entries(labels).map(([k,v])=>
     v+' '+rows.filter(r=>r.kind === k).length).join('  '))
   for (const [n,row] of rows.entries()) lines.push('',(n+1)+'. '+labels[row.kind],evidence(row))
   if (local.length) {
-    lines.push('','本地 mods 文件夹 · 仅供核对，无法证明来源')
+    lines.push('',lx("Local mods folder · A match cannot establish origin","本地 mods 文件夹 · 仅供核对，无法证明来源"))
     for (const row of inspectLocal(a,b,local)) lines.push('',localLabels[row.kind]+'  '+row.name,evidence(row))
   }
   return lines.join('\r\n').replace(/(?<!\r)\n/g,'\r\n')+'\r\n'
 }
+
 
 
 
@@ -707,14 +875,14 @@ const node = (tag, value, className) => {
   return el
 }
 function message(id,text='') {
+  if (!text) failures.delete(id==='folderError'?2:+id.slice(-1))
   $(id).textContent = text
   $(id).hidden = !text
 }
 const notifyStatus = text => { $('status').textContent = text }
-const emptyInfo = $('folderInfo').textContent
-const template = slots.map(i=>$('drop'+i).querySelector('.meta').textContent)
-const names = ['旧版','新版']
-$('disclaimer').textContent = $('about').textContent = disclaimer
+const emptyInfo = () => lx("Compare top-level JAR files in your mods folder.","只读 mods 顶层 JAR，查找可能另加的文件。")
+const template = () => [lx("Drop your existing .mrpack here","拖入当前使用的 .mrpack"),lx("Drop your next .mrpack here","拖入准备升级的 .mrpack")]
+const names = () => [lx("current","旧版"),lx("new","新版")]
 $('help').onclick = ()=>$('guideHeading').closest('dialog').showModal()
 $('close').onclick = ()=>document.querySelector('dialog').close()
 
@@ -726,20 +894,21 @@ function showSlots() {
     const btn = $('drop'+i), pack = packs[i]
     btn.classList.toggle('loaded',Boolean(pack))
     btn.setAttribute('aria-busy',String(busy[i]))
-    btn.querySelector('.meta').textContent = busy[i] ? '正在读取清单…' :
-      pack ? packTitle(pack)+' · '+pack.entries.length+' 项（模组 '+pack.mods+'）' : template[i]
+    btn.querySelector('.meta').textContent = busy[i] ? lx("Reading manifest…","正在读取清单…") :
+      pack ? packTitle(pack)+' · '+pack.entries.length+lx(" files (mods "," 项（模组 ")+pack.mods+lx(')','）') : template()[i]
     if (pack) btn.querySelector('.meta').append(node('span',pack.filename,'filename'))
-    btn.querySelector('.choose').textContent = pack ? '更换文件' : '选择'+names[i]+'文件'
+    btn.querySelector('.choose').textContent = pack ? lx("Replace file","更换文件") : lx("Choose ","选择")+names()[i]+lx(" file","文件")
   }
   $('inputs').classList.toggle('complete',packs.every(Boolean))
   $('forget').hidden = !local.length && !busy[2]
   $('pick').disabled = busy[2]
   if (!busy[2]) $('folderInfo').textContent = local.length ?
-    '已读取 '+local.length+' 个 JAR，'+local.filter(f=>!f.sha512).length+' 个未取得散列。' : emptyInfo
+    lx("Read ","已读取 ")+local.length+lx(" JARs, "," 个 JAR，")+local.filter(f=>!f.sha512).length+lx(" without hashes."," 个未取得散列。") : emptyInfo()
   for (let i=0;i<3;i++) $('demo'+i).disabled = waiting
 }
 
-function render() {
+function render(keep) {
+  $('disclaimer').textContent=$('about').textContent=disclaimer()
   const example = demo !== null
   const demos = $('demos')
   if (example && demos.previousElementSibling === $('results')) {
@@ -750,7 +919,7 @@ function render() {
   }
   $('inputs').hidden = example
   $('leave').hidden = !example
-  $('demoLabel').textContent = example ? '虚构演示中' : '没有文件？试试虚构样本'
+  $('demoLabel').textContent = example ? lx("Sample data","虚构演示中") : lx("Try an example","没有文件？试试虚构样本")
   for (let i=0;i<3;i++) $('demo'+i).setAttribute('aria-pressed',String(i===demo))
   document.body.classList.toggle('demo',example)
   if (!example) showSlots()
@@ -764,43 +933,43 @@ function render() {
     for (const id of ['overview','environment','warnings','filters','count']) $(id).replaceChildren()
     $('search').value = ''
     document.body.classList.remove('ready')
-    if (!busy.some(Boolean)) notifyStatus(a || b ? '再选择'+(a ? '新版' : '旧版')+'文件即可对照。' : '')
+    if (!busy.some(Boolean)) notifyStatus(a || b ? lx("Choose the ","再选择")+(a ? lx("new","新版") : lx("current","旧版"))+lx(" file to compare.","文件即可对照。") : '')
     return
   }
   current = {...state,...compare(a,b),localRows:inspectLocal(a,b,state.local)}
   document.body.classList.add('ready')
   $('results').hidden = false
-  $('overview').textContent = (example ? '虚构样本 · ' : '')+packTitle(a)+' → '+packTitle(b)
+  $('overview').textContent = (example ? lx("Sample · ","虚构样本 · ") : '')+packTitle(a)+' → '+packTitle(b)
   const env = $('environment')
   env.replaceChildren()
   for (const x of current.env) {
     const changed = x.old !== x.new
     const line = node('div','',changed ? 'changed' : '')
-    line.append(node('b',envName(x.key)),node('span',changed ? (x.old || '未声明')+' → '+(x.new || '未声明') : x.old || '未声明'))
+    line.append(node('b',envName(x.key)),node('span',changed ? (x.old || lx("unspecified","未声明"))+' → '+(x.new || lx("unspecified","未声明")) : x.old || lx("unspecified","未声明")))
     env.append(line)
   }
   const notes = warnings(a,b)
-  if (current.env.some(x=>x.old !== x.new)) notes.unshift('运行环境有变化，请核对模组兼容性。')
+  if (current.env.some(x=>x.old !== x.new)) notes.unshift(lx("Environment changed. Check mod compatibility.","运行环境有变化，请核对模组兼容性。"))
   $('warnings').replaceChildren(...notes.map(x=>node('p',x)))
   $('localTab').hidden = !state.local.length
   const extras = current.localRows.filter(r=>r.kind==='personal').length
-  $('localTab').textContent = '个人模组核对 · 可能另加 '+extras
-  notifyStatus((example ? '虚构演示，' : '')+'已对照 '+current.rows.length+' 组。'+(state.local.length ? '本地核对 '+state.local.length+' 个文件。' : ''))
-  switchView(demo === 2)
+  $('localTab').textContent = lx("Extra mods · possible additions ","个人模组核对 · 可能另加 ")+extras
+  notifyStatus((example ? lx("Sample data. ","虚构演示，") : '')+lx("Compared ","已对照 ")+current.rows.length+lx(" groups. "," 组。")+(state.local.length ? lx("Checked ","本地核对 ")+state.local.length+lx(" local files."," 个文件。") : ''))
+  switchView(keep ? keep.local : demo === 2, keep)
 }
 
-function switchView(isLocal) {
+function switchView(isLocal,keep) {
   localView = isLocal
-  kind = ''
-  shownRows = 50
-  $('search').value = ''
+  kind = keep?.kind || ''
+  shownRows = keep?.limit || 50
+  $('search').value = keep?.search || ''
   $('localTab').setAttribute('aria-pressed',String(localView))
   $('filesTab').setAttribute('aria-pressed',String(!localView))
-  $('scope').textContent = localView ? '只核对顶层 JAR。散列命中表示内容对应，无法证明来源。请保留原件，逐项核对。' : caution
+  $('scope').textContent = localView ? lx("Top-level JARs only. A matching hash cannot prove origin. Keep the originals and review each file.","只核对顶层 JAR。散列命中表示内容对应，无法证明来源。请保留原件，逐项核对。") : caution()
   data = localView ? current.localRows : current.rows
   const filters = $('filters')
   filters.replaceChildren()
-  const choices = {'':'全部',...(localView ? localLabels : labels)}
+  const choices = {'':lx("All","全部"),...(localView ? localLabels : labels)}
   for (const [key,title] of Object.entries(choices)) {
     const n = key ? data.filter(r=>r.kind===key).length : data.length
     const button = node('button','')
@@ -824,12 +993,12 @@ function summary(row) {
   const text = node('span','','path')
   if (localView) text.textContent = row.name
   else {
-    const paths = items=>items[0]?.path + (items.length > 1 ? ' 等 '+items.length+' 项' : '')
+    const paths = items=>items[0]?.path + (items.length > 1 ? lx(" and others · "," 等 ")+items.length+lx(" files"," 项") : '')
     const left = row.old.length && paths(row.old)
     const right = row.new.length && paths(row.new)
     text.textContent = left && right && left !== right ? left+' → '+right : left || right
   }
-  title.append(tag,text,node('span','证据','toggle'))
+  title.append(tag,text,node('span',lx("Evidence","证据"),'toggle'))
   item.append(title)
   item.ontoggle = ()=>{
     if (item.open && item.childElementCount === 1) item.append(node('pre',evidence(row)))
@@ -850,8 +1019,8 @@ function list(append = false) {
   target.append(...rows.slice(start,shownRows).map(summary))
   if (append && target.children[start]) target.children[start].firstElementChild.focus()
   if (!rows.length) target.append(node('p',data.length ?
-    '没有匹配结果。请清空搜索框，或选择“全部”。' : '两份清单均未列出文件，请另查覆盖目录。','none'))
-  $('count').textContent = '显示 '+Math.min(shownRows,rows.length)+' / '+rows.length+' 组 · 点击条目查看证据'
+    lx("No matches. Clear search or choose All.","没有匹配结果。请清空搜索框，或选择“全部”。") : lx("Both manifests are empty. Check overrides separately.","两份清单均未列出文件，请另查覆盖目录。"),'none'))
+  $('count').textContent = lx("Showing ","显示 ")+Math.min(shownRows,rows.length)+' / '+rows.length+lx(" groups · Open a row to see evidence"," 组 · 点击条目查看证据")
   $('more').hidden = shownRows >= rows.length
 }
 
@@ -860,8 +1029,45 @@ $('filesTab').onclick = ()=>switchView(false)
 $('localTab').onclick = ()=>switchView(true)
 $('search').oninput = ()=>{shownRows = 50; list()}
 
+const failures = new Map()
+const problems = [["Could not read the file. Check it or use a recent Edge or Chrome.","读取失败。请检查文件能否打开，或用新版 Edge、Chrome 重试。"],
+  ["Choose one original .mrpack file at a time. Leave it compressed.","每次请选择一份 .mrpack 原包，无需解压。"],
+  ["Invalid or unsupported ZIP directory. Download the complete .mrpack again.","ZIP 目录损坏或格式不支持。请重新下载完整的 .mrpack。"],
+  ["This browser cannot decompress the manifest. Try a recent version of Edge or Chrome.","浏览器无法解压此清单。请用新版 Edge 或 Chrome 打开网页。"],
+  ["Manifest decompression failed. Download the pack again.","清单解压失败。请重新下载整合包。"],
+  ["Decompressed length exceeds the declared size.","解压长度超过清单声明值。"],
+  ["Decompressed length does not match the declared size.","解压长度与清单声明不符。"],
+  ["Each pack must be 2 GiB or less.","单个整合包限 2 GiB。"],
+  ["Split, ZIP64 and incomplete ZIP directories are unsupported.","不支持分卷、ZIP64 或残缺的 ZIP 目录。"],
+  ["ZIP directory limit is 16 MiB and 30,000 entries.","ZIP 目录限 16 MiB、30,000 项。"],
+  ["Duplicate modrinth.index.json at the root. Choose the original pack.","根目录有重复的 modrinth.index.json。请换用原始包。"],
+  ["Missing modrinth.index.json at the root. Choose an original Modrinth .mrpack.","根目录缺少 modrinth.index.json。请选 Modrinth 的 .mrpack 原包。"],
+  ["Encrypted manifest. Choose an unencrypted pack.","无法读取加密清单。请换用未加密的整合包。"],
+  ["Unsupported ZIP flags. Choose a standard ZIP archive.","清单使用了不支持的 ZIP 标志。请换用普通压缩包。"],
+  ["Use a stored or deflated manifest.","清单压缩方式不支持。仅支持 stored 和 deflate。"],
+  ["Manifest size must be within 8 MiB before and after compression.","清单压缩前后均限 8 MiB。"],
+  ["Stored manifest length differs from the declaration.","清单存储长度不符合声明。"],
+  ["ZIP directory and manifest headers disagree. Use the original pack.","ZIP 目录与清单头不一致。请换用原始包。"],
+  ["Manifest verification failed. Download the pack again.","清单校验失败。请重新下载整合包。"],
+  ["Manifest text must be UTF-8.","清单需要 UTF-8 编码。"],
+  ["Invalid manifest JSON. Download the pack again or contact its author.","清单 JSON 损坏。请重新下载或联系整合包作者。"],
+  ["Only format 1 Modrinth game manifests are supported.","仅支持格式 1 的 Modrinth 游戏整合包清单。"],
+  ["Check name, version, dependencies and files. Limit 10,000 files and 60 dependencies per pack.","请检查清单的名称、版本、依赖和文件列表。每包最多 10,000 项、60 个依赖。"],
+  ["Over 10,000 items. Choose only the mods folder.","目录超过 10,000 项。请只选 mods 文件夹。"],
+  ["Select the mods folder directly, not its parent.","请直接选名为 mods 的文件夹，别选上层目录。"],
+  ["Unusual filename could not be displayed safely. Skip this folder.","有异常文件名，无法安全显示。请跳过文件夹。"],
+  ["Choose a mods folder with 1 to 2,000 top-level JARs.","请选择顶层含 1 到 2,000 个 JAR 的 mods 文件夹。"]]
+function showFailure(i,err) {
+  failures.set(i,err)
+  const raw=friendly(err)
+  const choice=problems.find(pair=>pair.includes(raw))
+  const number=/^(?:Manifest entry |清单第 )([0-9]+)/.exec(raw)?.[1]
+  const detail=choice ? lx(...choice) : number ? lx('Manifest entry '+number+' has an invalid path. Use the original pack.','清单第 '+number+' 项路径无效。请换用原始整合包。') : lx('Check the manifest and try again.','请核对清单并重试。')
+  if (i===2) message('folderError',detail)
+  else message('error'+i,names()[i]+lx(" file could not be loaded. ","未载入。")+detail+lx(" Select the area above to try again."," 点击上方区域重选。"))
+}
 function friendly(err) {
-  return err?.constructor === Error ? err.message : '读取失败。请检查文件能否打开，或用新版 Edge、Chrome 重试。'
+  return err?.constructor === Error ? err.message : lx("Could not read the file. Check it or use a recent Edge or Chrome.","读取失败。请检查文件能否打开，或用新版 Edge、Chrome 重试。")
 }
 
 async function loadPack(i,files) {
@@ -870,15 +1076,15 @@ async function loadPack(i,files) {
   busy[i] = true
   packs[i] = null
   message('error'+i)
-  notifyStatus('正在读取'+names[i]+'清单…')
+  notifyStatus(lx("Reading the ","正在读取")+names()[i]+lx(" manifest…","清单…"))
   render()
   try {
     if (files.length !== 1 || !/\.mrpack$/i.test(files[0].name))
-      throw Error('每次请选择一份 .mrpack 原包，无需解压。')
+      throw Error(lx("Choose one original .mrpack file at a time. Leave it compressed.","每次请选择一份 .mrpack 原包，无需解压。"))
     const {index,overrides} = await readArchive(files[0])
     if (token === jobs[i]) packs[i] = {...prepare(index,overrides),filename:files[0].name}
   } catch (err) {
-    if (token === jobs[i]) message('error'+i,names[i]+'未载入。'+friendly(err)+' 点击上方区域重选。')
+    if (token === jobs[i]) showFailure(i,err)
   } finally {
     if (token === jobs[i]) { busy[i] = false; render() }
   }
@@ -914,11 +1120,11 @@ $('folder').onchange = async()=>{
   render()
   try {
     const values = await scanFolder(files,(i,n)=>{
-      $('folderInfo').textContent = '正在计算本地散列 '+i+' / '+n
+      $('folderInfo').textContent = lx("Calculating local hashes ","正在计算本地散列 ")+i+' / '+n
     },()=>jobs[2]!==token)
     if (token === jobs[2]) local = values
   } catch (err) {
-    if (token === jobs[2]) message('folderError',friendly(err))
+    if (token === jobs[2]) showFailure(2,err)
   } finally {
     if (token === jobs[2]) {busy[2] = false; render()}
   }
@@ -943,11 +1149,18 @@ $('export').onclick = ()=>{
   const url = URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}))
   const link = document.createElement('a')
   link.href = url
-  link.download = 'LXPackDelta-'+(demo === null ? '' : '虚构演示-')+'升级对照报告.txt'
+  link.download = 'LXPackParallax-'+(demo === null ? '' : lx("Sample-","虚构演示-"))+lx("Comparison.txt","升级对照报告.txt")
   link.click()
   setTimeout(()=>URL.revokeObjectURL(url),30000)
-  notifyStatus('已请求下载完整报告，请在浏览器的下载记录中查看。')
+  notifyStatus(lx("Report requested. Check your browser downloads.","已请求下载完整报告，请在浏览器的下载记录中查看。"))
 }
+lxInstall(()=>{
+  const keep=current && {local:localView,kind,limit:shownRows,search:$('search').value}
+  const expanded=Array.from($('rows').children,(row,i)=>row.open ? i : -1).filter(i=>i>=0)
+  for (const [i,err] of failures) showFailure(i,err)
+  render(keep)
+  for (const i of expanded) if ($('rows').children[i]) $('rows').children[i].open=true
+})
 render()
 
 </script>

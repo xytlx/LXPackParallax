@@ -1,7 +1,7 @@
 import {readFileSync, writeFileSync} from 'node:fs'
 const read = path => readFileSync(new URL(path,import.meta.url),'utf8').replace(/\r\n/g,'\n')
 const icon = read('icon.svg').trim()
-const js = ['archive','core','samples','report','ui'].map(name=>
+const js = ['locale','archive','core','samples','report','ui'].map(name=>
   read('src/'+name+'.mjs').replace(/^import .*$/gm,'').replace(/^export /gm,'')).join('\n')
 if (/<\/script/i.test(js)) throw Error('Script contains closing tag')
 const values = {version:JSON.parse(read('package.json')).version,
@@ -11,7 +11,7 @@ const out = read('src/page.html').replace(/@@([a-z]+)@@/g,(_,k)=>{
   if (!Object.hasOwn(values,k)) throw Error('Unknown placeholder '+k)
   return values[k]
 })
-const target = 'LXPackDelta.html'
+const target = 'LXPackParallax.html'
 if (process.argv.includes('--check')) {
   if (read(target)!==out) throw Error('Run node build.mjs to refresh the offline file')
 } else writeFileSync(new URL(target,import.meta.url),out)

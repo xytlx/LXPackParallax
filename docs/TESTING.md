@@ -1,8 +1,8 @@
-# LXPackDelta 0.1.0 验证方法
+# LXPackParallax 0.2.0 验证方法
 
 ## 不装开发工具的走查
 
-从单独保存的 `LXPackDelta.html` 开始。断网，在新版 Edge 或 Chrome 中打开，分别点三组演示，核对下表。所有演示均为虚构数据，清单证据由同一套比对逻辑计算。
+从单独保存的 `LXPackParallax.html` 开始。断网，在新版 Edge 或 Chrome 中打开，先点简体中文，再分别点三组演示，核对下表。所有演示均为虚构数据，清单证据由同一套比对逻辑计算。
 
 | 点击 | 应看到的关键结果 |
 | --- | --- |
@@ -34,11 +34,11 @@ node --test
 
 ```sh
 node tests/offline.mjs
-node tests/offline.mjs ../LXPackDelta-0.1.0/LXPackDelta.html
+node tests/offline.mjs ../LXPackParallax-0.2.0/LXPackParallax.html
 ```
 
 浏览器测试在隔离的离线会话中使用 file URL。自制输入和下载文件置于 .qa 下的临时目录，结束时移除该临时目录。设置 LX_SCREEN=1 可在 .qa 保留布局走查截图。脚本检查按钮和键盘、帮助许可、真实 ZIP 读取、模拟拖入、演示隔离、错误恢复、方向、筛选分页、只读核对、原件、报告下载、重置、重载、页面异常和网络请求。
 
 ## 走查范围
 
-0.1.0 在 Windows、Node.js 24.22.3、Playwright 1.62.1 和 Edge 159.0.4402.72 下验证。浏览器检查覆盖 320、375、768、844、1024、1280 和 1440 像素宽，以及 375 像素宽下 200% 根字号。仅测试浅色布局，启用减少动态效果偏好。窄视口不等于手机实机，根字号调整不等于系统级缩放。没有做真人试用、屏幕阅读器认证、其他浏览器兼容性验证或真实玩家实例测试。
+本版使用 Windows 桌面浏览器和自行编制的测试清单。详见 [Verification](verification.md)。

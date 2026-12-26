@@ -1,10 +1,11 @@
+import {lx} from './locale.mjs';
 import {prepare} from './core.mjs'
 
 // All identifiers and hash values here are invented. They never resolve to links.
 export function sample(i) {
   const env = {minecraft:'1.20.1','fabric-loader':'0.15.1'}
   function version(versionId, files, dependencies = env) {
-    return prepare({name:['雾港日记','远山手札','灯塔工坊'][i], game:'minecraft',
+    return prepare({name:[lx("Fog Harbor","雾港日记"),lx("Distant Hills","远山手札"),lx("Beacon Workshop","灯塔工坊")][i], game:'minecraft',
       formatVersion:1,versionId,files,dependencies})
   }
   function mod(name, digit, id) {

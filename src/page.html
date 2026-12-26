@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>LXPackDelta · 整合包升级对照器</title>
+<title>LXPackParallax · 整合包升级对照器</title>
 <link rel="icon" href="@@favicon@@">
 <style>@@style@@</style>
 </head>
-<body>
+<body data-workspace="LXPackParallax">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
   <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
   <symbol id="guide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></symbol>
@@ -32,16 +32,27 @@
   </symbol>
 </svg>
 <header><div class="wrap head">
-  <div class="brand"><span aria-hidden="true">@@icon@@</span>LXPackDelta</div>
-  <span class="offline"><svg class="i" aria-hidden="true"><use href="#lock"/></svg>离线 · 只读</span>
+  <div class="brand"><span aria-hidden="true">@@icon@@</span>LXPackParallax</div>
+  <div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div><span class="offline"><svg class="i" aria-hidden="true"><use href="#lock"/></svg>离线 · 只读</span>
   <button id="help" class="quiet"><svg class="i" aria-hidden="true"><use href="#guide"/></svg>使用帮助</button>
 </div></header>
 <main class="wrap">
-  <noscript>请在允许本地 JavaScript 的新版 Edge 或 Chrome 中打开此文件。</noscript>
+  <noscript>Enable JavaScript in a recent desktop browser. 请在允许本地 JavaScript 的新版 Edge 或 Chrome 中打开此文件。</noscript>
   <div class="intro">
     <div><h1>整合包升级对照器</h1>
     <p>分别放入两版 Modrinth <b>.mrpack</b> 文件，自动对照清单。文件留在本机，不运行模组。</p></div>
-    <button id="reset" class="quiet" hidden>重新开始</button>
+    <svg class="trail" viewBox="0 0 252 90" aria-hidden="true" fill="none">
+      <defs><linearGradient id="prism" x2="1" y2="1"><stop stop-color="#92c8f5"/><stop offset="1" stop-color="#3369c0"/></linearGradient></defs>
+      <g stroke="#b6cde6" stroke-width="1.5"><path d="M4 56 62 27 118 55l-56 27Z"/><path d="m129 56 58-29 56 28-56 27Z"/></g>
+      <g fill="url(#prism)" stroke="#fff" stroke-width="2" stroke-linejoin="round">
+        <path d="m20 47 42-21 42 21v7L62 75 20 54Z"/><path d="m20 35 42-21 42 21v7L62 63 20 42Z"/>
+        <path d="m145 47 42-21 42 21v7l-42 21-42-21Z"/><path d="m145 35 42-21 42 21v7l-42 21-42-21Z"/>
+        <path d="m145 23 42-21 42 21v7l-42 21-42-21Z" fill="#4dbcb1"/>
+        <path d="m20 35 42-21 42 21-42 21Z" fill="#c8dffc"/><path d="m145 23 42-21 42 21-42 21Z" fill="#9ce4dd"/>
+      </g>
+      <path d="M110 44h25l-6-6m6 6-6 6" stroke="#275aab" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <button id="reset"  class="quiet" hidden>重新开始</button>
   </div>
   <section id="demos" aria-label="虚构演示">
     <strong id="demoLabel">没有文件？试试虚构样本</strong>
@@ -86,7 +97,7 @@
       <div><h2>对照结果</h2><p id="overview"></p></div>
       <button id="export" class="primary"><svg class="i" aria-hidden="true"><use href="#download"/></svg>导出完整报告</button>
     </div>
-    <p id="exportNote">中文 TXT 包含文件名和散列，分享前请检查。</p>
+    <p id="exportNote">TXT 包含文件名和散列，分享前请检查。</p>
     <div id="environment"></div>
     <div id="warnings"></div>
     <div class="toolbar">
@@ -101,7 +112,7 @@
     <button id="more" hidden>再显示 50 组</button>
   </section>
 </main>
-<footer class="wrap"><span id="disclaimer"></span><span>LXPackDelta · v@@version@@</span></footer>
+<footer class="wrap"><span id="disclaimer"></span><span>LXPackParallax · v@@version@@</span></footer>
 <dialog aria-labelledby="guideHeading">
   <div class="heading"><h2 id="guideHeading">使用帮助</h2><button id="close" aria-label="关闭帮助"><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button></div>
   <h3>第一次使用</h3>
@@ -117,7 +128,7 @@
   <p>请用新版 Edge 或 Chrome。每包限 2 GiB，支持普通 ZIP 的 stored 和 deflate 清单，清单压缩前后限 8 MiB、最多 10,000 项。损坏时重新下载原包，不要直接改后缀。</p>
   <p>“重新开始”清空当前页面的选择，关闭也不会保存进度。升级前备份整个实例，另建副本测试。异常时退出游戏，回到原实例和备份存档。</p>
   <h3>关于与许可</h3>
-  <p id="about"></p><p>项目维护与反馈 · github.com/xytlx/LXPackDelta</p>
+  <p id="about"></p><p>项目维护与反馈 · github.com/xytlx/LXPackParallax</p>
   <pre>@@license@@</pre>
 </dialog>
 <script type="module">

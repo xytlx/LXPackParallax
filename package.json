@@ -1,7 +1,7 @@
 {
-  "name": "lxpackdelta",
-  "version": "0.1.0",
-  "description": "本地读取两份 .mrpack，核对升级变化",
+  "name": "lxpackparallax",
+  "version": "0.2.0",
+  "description": "Compare two local modpack manifests and check manually added files.",
   "private": true,
   "license": "MIT",
   "author": "xytlx",
@@ -11,5 +11,7 @@
     "test": "node --test",
     "test:browser": "node tests/offline.mjs"
   },
-  "engines": { "node": ">=22.2.0" }
+  "engines": {
+    "node": ">=22.2.0"
+  }
 }

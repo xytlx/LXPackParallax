@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
-  <title>LXPackDelta</title>
-  <rect width="96" height="96" rx="24" fill="#093f40"/>
-  <path fill="#40c6aa" d="M13 57l30 14 30-14v11L43 82 13 68z"/>
-  <path fill="#95f3ce" d="M13 40l30 14 30-14v11L43 65 13 51z"/>
+  <title>LXPackParallax</title>
+  <rect width="96" height="96" rx="24" fill="#133960"/>
+  <path fill="#4b9ada" d="M13 57l30 14 30-14v11L43 82 13 68z"/>
+  <path fill="#b9dffe" d="M13 40l30 14 30-14v11L43 65 13 51z"/>
   <path fill="#fff" d="M13 33l30-14 30 14-30 14z"/>
-  <path fill="#ffc161" stroke="#093f40" stroke-width="4" stroke-linejoin="round" d="M52 28 70 9l18 19H77v19H63V28z"/>
+  <path fill="#67dfcb" stroke="#133960" stroke-width="4" stroke-linejoin="round" d="M52 28 70 9l18 19H77v19H63V28z"/>
 </svg>
