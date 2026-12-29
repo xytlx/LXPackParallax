@@ -1,5 +1,5 @@
 *{box-sizing:border-box;min-width:0}
-:root{color-scheme:light;--ink:#142e36;--teal:#006c60;--mint:#e6f7ef;--muted:#526774;--line:#d6e1e1;--paper:#fff;--bg:#f4f7f7;--red:#9e3231;--gold:#874100;--sun:#fff3d9;--blue:#305381;--sky:#eaf2ff}
+:root{color-scheme:light;--ink:#142e36;--teal:#006c60;--mint:#e6f7ef;--muted:#526774;--line:#d6e1e1;--paper:#fff;--bg:#f4f7f7;--red:#7338b5;--gold:#124cbf;--sun:#def9fc;--blue:#305381;--sky:#eaf2ff}
 body{margin:0;font:1rem/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
 [hidden],.demo #reset{display:none!important}
 .wrap{width:min(1040px,92%);margin-inline:auto}
@@ -57,7 +57,7 @@ main{display:flex;flex-direction:column}
 .folderLine div{margin-right:auto;flex:1 1 235px}
 .folderLine p,#scope,#status,#overview,#exportNote,#count{font-size:.89rem}
 small{font-size:.78rem;padding:2px 7px;border-radius:5px;background:#edf2f2;color:var(--muted);vertical-align:middle;margin-left:4px}
-.error,#warnings p{color:var(--red);background:#fff2f1;font-size:.91rem;padding:10px 14px;border-radius:8px;margin-top:12px}
+.error,#warnings p{color:var(--red);background:#f2f5fa;font-size:.91rem;padding:10px 14px;border-radius:8px;margin-top:12px}
 #status:not(:empty){margin:14px 2px 0;color:var(--teal)}
 #demos{order:2;margin:24px 0 0;gap:12px}
 #demos strong{margin-right:6px;font-size:.95rem}
@@ -87,7 +87,7 @@ summary::-webkit-details-marker{display:none}
 .update,.listed{color:var(--blue);background:var(--sky)}
 .rename{color:#683895;background:#f1edff}
 .add{color:var(--teal);background:var(--mint)}
-.remove{color:var(--red);background:#fff0ef}
+.remove{color:var(--red);background:#eff3f9}
 .uncertain,.check,.personal{color:var(--gold);background:var(--sun)}
 .path{flex:1;unicode-bidi:plaintext}
 .toggle{font-size:.85rem;color:var(--muted)}

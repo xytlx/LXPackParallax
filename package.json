@@ -1,6 +1,6 @@
 {
   "name": "lxpackparallax",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Compare two local modpack manifests and check manually added files.",
   "private": true,
   "license": "MIT",

@@ -7,7 +7,7 @@
 <title>LXPackParallax · 整合包升级对照器</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij4KICA8dGl0bGU+TFhQYWNrUGFyYWxsYXg8L3RpdGxlPgogIDxyZWN0IHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgcng9IjI0IiBmaWxsPSIjMTMzOTYwIi8+CiAgPHBhdGggZmlsbD0iIzRiOWFkYSIgZD0iTTEzIDU3bDMwIDE0IDMwLTE0djExTDQzIDgyIDEzIDY4eiIvPgogIDxwYXRoIGZpbGw9IiNiOWRmZmUiIGQ9Ik0xMyA0MGwzMCAxNCAzMC0xNHYxMUw0MyA2NSAxMyA1MXoiLz4KICA8cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTMgMzNsMzAtMTQgMzAgMTQtMzAgMTR6Ii8+CiAgPHBhdGggZmlsbD0iIzY3ZGZjYiIgc3Ryb2tlPSIjMTMzOTYwIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Ik01MiAyOCA3MCA5bDE4IDE5SDc3djE5SDYzVjI4eiIvPgo8L3N2Zz4=">
 <style>*{box-sizing:border-box;min-width:0}
-:root{color-scheme:light;--ink:#142e36;--teal:#006c60;--mint:#e6f7ef;--muted:#526774;--line:#d6e1e1;--paper:#fff;--bg:#f4f7f7;--red:#9e3231;--gold:#874100;--sun:#fff3d9;--blue:#305381;--sky:#eaf2ff}
+:root{color-scheme:light;--ink:#142e36;--teal:#006c60;--mint:#e6f7ef;--muted:#526774;--line:#d6e1e1;--paper:#fff;--bg:#f4f7f7;--red:#7338b5;--gold:#124cbf;--sun:#def9fc;--blue:#305381;--sky:#eaf2ff}
 body{margin:0;font:1rem/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:var(--bg);overflow-wrap:anywhere}
 [hidden],.demo #reset{display:none!important}
 .wrap{width:min(1040px,92%);margin-inline:auto}
@@ -65,7 +65,7 @@ main{display:flex;flex-direction:column}
 .folderLine div{margin-right:auto;flex:1 1 235px}
 .folderLine p,#scope,#status,#overview,#exportNote,#count{font-size:.89rem}
 small{font-size:.78rem;padding:2px 7px;border-radius:5px;background:#edf2f2;color:var(--muted);vertical-align:middle;margin-left:4px}
-.error,#warnings p{color:var(--red);background:#fff2f1;font-size:.91rem;padding:10px 14px;border-radius:8px;margin-top:12px}
+.error,#warnings p{color:var(--red);background:#f2f5fa;font-size:.91rem;padding:10px 14px;border-radius:8px;margin-top:12px}
 #status:not(:empty){margin:14px 2px 0;color:var(--teal)}
 #demos{order:2;margin:24px 0 0;gap:12px}
 #demos strong{margin-right:6px;font-size:.95rem}
@@ -95,7 +95,7 @@ summary::-webkit-details-marker{display:none}
 .update,.listed{color:var(--blue);background:var(--sky)}
 .rename{color:#683895;background:#f1edff}
 .add{color:var(--teal);background:var(--mint)}
-.remove{color:var(--red);background:#fff0ef}
+.remove{color:var(--red);background:#eff3f9}
 .uncertain,.check,.personal{color:var(--gold);background:var(--sun)}
 .path{flex:1;unicode-bidi:plaintext}
 .toggle{font-size:.85rem;color:var(--muted)}
@@ -307,7 +307,7 @@ footer.wrap{padding-block:21px}
     <button id="more" hidden>再显示 50 组</button>
   </section>
 </main>
-<footer class="wrap"><span id="disclaimer"></span><span>LXPackParallax · v0.2.0</span></footer>
+<footer class="wrap"><span id="disclaimer"></span><span>LXPackParallax · v0.2.1</span></footer>
 <dialog aria-labelledby="guideHeading">
   <div class="heading"><h2 id="guideHeading">使用帮助</h2><button id="close" aria-label="关闭帮助"><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button></div>
   <h3>第一次使用</h3>
@@ -1164,5 +1164,109 @@ lxInstall(()=>{
 render()
 
 </script>
+<style>
+:where(a,button,input,select,textarea,summary,[tabindex],[contenteditable]):focus-visible{
+ outline:3px solid #2256ca!important;outline-offset:2px!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #fff!important
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::after,*::before{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+dialog[data-lx-find][open]{display:block!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(440px,90vw)!important;height:fit-content!important;max-height:88vh!important;box-sizing:border-box!important;padding:22px!important;border:1px solid #aac4ee!important;border-radius:18px!important;background:#fff!important;color:#142849!important;box-shadow:0 18px 68px #09163240!important;text-align:left!important;font:16px/1.5 system-ui,sans-serif!important;overflow:auto!important}
+dialog[data-lx-find]::backdrop{background:#07172b80!important}
+dialog[data-lx-find] strong{font-size:19px;color:#142849!important}
+dialog[data-lx-find] :is(input,button,small,div){position:static!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;letter-spacing:normal!important;text-transform:none!important;font:15px/1.4 system-ui,sans-serif!important;text-align:left!important;color:#142849!important}
+dialog[data-lx-find] input,dialog[data-lx-find] button{height:auto!important;background:#f1f6fd!important;margin:0!important;padding:8px 12px!important;min-height:36px!important;border-radius:8px!important;border:1px solid transparent!important;white-space:normal!important;overflow-wrap:anywhere!important;cursor:pointer!important}
+dialog[data-lx-find]>button{float:right!important;width:auto!important}
+dialog[data-lx-find] input{display:block!important;width:100%!important;margin:18px 0 10px!important;border-color:#6982ad!important;background:#fff!important;cursor:text!important}
+dialog[data-lx-find] input::placeholder{color:#4a6386!important}
+dialog[data-lx-find] div{display:block!important;max-height:38vh!important;margin:6px -6px!important;padding:6px!important;overflow:auto!important}
+dialog[data-lx-find] button[data-target]{display:block!important;width:100%!important;margin-bottom:6px!important}
+dialog[data-lx-find] button:is(:hover,:focus-visible){background:#173f8a!important;color:#fff!important}
+dialog[data-lx-find] small{display:block!important;font-size:13px!important;color:#455b7c!important}
+@media(forced-colors:active){:focus-visible{outline-color:Highlight!important}}
+</style><script>(function installControlFinder(){
+  const keys = 'button,a[href],input:not([type=hidden]),select,textarea,summary,[contenteditable=true],[tabindex],[role=button]';
+  let dlg;
+  function open(){
+    if(dlg || document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])'))return;
+    const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+    const previous = document.activeElement;
+    const items=[];
+    for(const el of document.querySelectorAll(keys)){
+      if(el.tabIndex<0 || el.matches(':disabled,[aria-disabled=true]') || el.closest('[hidden],[inert],[aria-hidden=true]') || !el.getClientRects().length || getComputedStyle(el).visibility!=='visible')continue;
+      const label = el.getAttribute('aria-label') || el.labels?.[0]?.textContent || el.title ||
+        el.getAttribute('placeholder') || (el.matches('button,a,summary,[role=button]') ? el.textContent : '') || el.name || el.id;
+      if(!label)continue;
+      const text=label.trim().replace(/\s+/g,' ').slice(0,112);
+      if(text)items.push({el,text});
+    }
+    dlg=document.createElement('dialog');
+    dlg.setAttribute('data-lx-find','');
+    const heading=zh?'查找操作':'Find a control';
+    dlg.setAttribute('aria-label',heading);
+    function child(type,text,parent=dlg){
+      const e=document.createElement(type);
+      if(text)e.textContent=text;
+      parent.append(e);return e;
+    }
+    child('strong',heading);
+    const close=child('button',zh?'关闭':'Close');
+    close.type='button';
+    close.addEventListener('click',dismiss);
+    const input=child('input');
+    input.setAttribute('aria-label',heading);
+    input.autocomplete='off'; input.spellcheck=false;
+    input.placeholder=zh?'输入按钮或输入框名称':'Search buttons and fields';
+    const info=child('small');
+    info.setAttribute('role','status');
+    const list=child('div');
+    const hint=child('small',zh?'回车只移动焦点，Esc 返回。':'Enter moves focus only. Esc returns.');
+    const box=dlg;
+    for(const type of ['click','input','change','keyup'])box.addEventListener(type,e=>e.stopPropagation());
+    function dismiss(){
+      if(!box.open)return;
+      box.close();box.remove();dlg=null;
+      if(previous?.isConnected)previous.focus({preventScroll:true});
+    }
+    function go(el){
+      if(!el?.isConnected)return;
+      dismiss();
+      el.focus({preventScroll:true});
+      el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    }
+    function render(){
+      list.replaceChildren();
+      const terms=input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const matches=items.filter(row=>terms.every(t=>row.text.toLowerCase().includes(t)));
+      info.textContent=matches.length?(zh?matches.length+' 个匹配项':matches.length+' matches'):(zh?'没有匹配项，试试更短的词。':'No match. Try a shorter term.');
+      for(const row of matches){
+        const b=child('button',row.text,list);
+        b.type='button';b.setAttribute('data-target','');
+        b.addEventListener('click',()=>go(row.el));
+      }
+    }
+    input.addEventListener('input',render);
+    box.addEventListener('keydown',event=>{
+      if(event.isComposing)return;
+      event.stopPropagation();
+      if(event.key==='Escape'){event.preventDefault();dismiss();return;}
+      if(event.key==='Enter'&&event.target===input){event.preventDefault();list.firstElementChild?.click();return;}
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        event.preventDefault();
+        const down=event.key==='ArrowDown';
+        const next=event.target===input?(down?list.firstElementChild:list.lastElementChild):(down?event.target.nextElementSibling:event.target.previousElementSibling);
+        (next?.matches('button[data-target]')?next:input).focus();
+      }
+    },true);
+    box.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
+    box.addEventListener('close',()=>{if(dlg===box){box.remove();dlg=null;}},{once:true});
+    document.body.append(box);render();box.showModal();input.focus();
+  }
+  window.addEventListener('keydown',e=>{
+    if(e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.repeat && !e.isComposing && (e.code==='Slash'||e.key==='/')){
+      e.preventDefault();e.stopImmediatePropagation();open();
+    }
+  },true);
+})();</script>
 </body>
 </html>

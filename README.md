@@ -1,5 +1,8 @@
 # LXPackParallax
 
+**0.2.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Compare two local modpack manifests and check manually added files.
 
 [**Download LXPackParallax.html**](https://github.com/xytlx/LXPackParallax/releases/latest/download/LXPackParallax.html) · [All downloads](https://github.com/xytlx/LXPackParallax/releases/latest) · [Chinese guide](README.zh-CN.md)
